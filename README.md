@@ -22,8 +22,8 @@ curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh
 
 ```text
 SanCode installer
-[x] claude       v2.4.0   ~/.claude/skills/sancode
-[x] hermes       v2.4.0   ~/.hermes/skills/sancode
+[x] claude       v2.6.0   ~/.claude/skills/sancode
+[x] hermes       v2.6.0   ~/.hermes/skills/sancode
 [ ] openclaw     not found
 Done. Open any project and ask for code: SanCode runs setup on first use.
 ```
@@ -80,7 +80,7 @@ Every task runs the same loop:
 |---|---|
 | **0 Setup** | First run only. Reads your repo, then asks how you think and code. |
 | **1 Recall** | Reads `.sancode/brain.md`. Checks git for what happened to its past code. Flags decisions due for review. |
-| **2 Route** | Picks Coding, Startup, or Council Mode. |
+| **2 Route** | Picks Coding, Startup, Design, Prompt, or Council Mode. |
 | **3 Act** | Makes the smallest working change. Checks the Reuse map before writing anything new. |
 | **4 Score** | Measures the change from `git diff` and prints the SanScore. |
 | **5 Learn** | Saves only what changes the next decision. |
@@ -129,7 +129,7 @@ Say `sancode status` to open the brain:
 
 ```text
 +--------------------------------------------------+
-| SanCode status                    v2.4 - my-saas |
+| SanCode status                    v2.6 - my-saas |
 +--------------------------------------------------+
 | Score     [##################..]  91/100  (^_^)  |
 | Trend     -==#=##=##  last 10  up                |
@@ -183,6 +183,27 @@ Say "startup mode", or SanCode switches to it when a feature's value is unproven
 - Is a customer waiting for it, by name?
 
 Returns **BUILD**, **VALIDATE FIRST**, or **DON'T BUILD**, plus one step doable in under 48 hours. Many "technical tasks" are fear or fake progress wearing a hoodie. "This should not be built yet" is a feature.
+
+### Design Mode
+
+Say "design mode", or SanCode switches to it for UI, layout, or visual tasks. It challenges decoration-first thinking: does this serve a user action or just look busy? Reuse the existing visual language, stay accessible by default, and ship the smallest visual change that serves the user.
+
+### Prompt Mode
+
+Say `sancode prompt`, or paste a prompt and ask for feedback. SanCode is the senior. You wrote the prompt. It does not run it.
+
+- One sentence: what you actually asked, and what an agent will overbuild
+- At most three notes, each a habit
+- A shorter prompt, ready to paste
+- One habit for next time
+
+A tight prompt gets "Send it." and at most one changed line. Say `do it` and SanCode runs the rewrite.
+
+```text
+Junior: Build a complete notification system with a queue, retries, a dashboard, and preferences. Make it production-ready.
+
+Send this: When an invoice is paid, send one email. Reuse the existing mail call. No queue, no dashboard, no preferences.
+```
 
 ### Work Mode
 
@@ -268,7 +289,7 @@ Every task ends with one closed box, 52 characters wide, plain ASCII, so it line
 
 ```text
 +--------------------------------------------------+
-| SanCode recap                    v2.4 - measured |
+| SanCode recap                    v2.6 - measured |
 +--------------------------------------------------+
 | Score     [#################...]  89/100  (-_-)  |
 | Mode      coding                                 |
@@ -287,7 +308,7 @@ Every task ends with one closed box, 52 characters wide, plain ASCII, so it line
 
 ```text
 +--------------------------------------------------+
-| SanCode recap                    v2.4 - measured |
+| SanCode recap                    v2.6 - measured |
 +--------------------------------------------------+
 | Score     [#################...]  89/100  (-_-)  |
 | Mode      coding                                 |
@@ -322,9 +343,13 @@ Faces: `(^_^)` 90+, `(-_-)` 70–89, `(o_o)` 50–69, `(x_x)` below 50. The stat
 | Say | Does |
 |---|---|
 | `sancode status` | Home screen: score, trend, due decisions, what it learned |
+| `sancode stats` | All stats: full score history, averages, breakdowns by mode |
+| `sancode usage` | Command reference: every command and what it does |
 | `forget N` / `confirm N` | Delete or confirm a lesson from the home screen |
 | `sancode setup` | Rerun setup, change preset, rules, and settings |
 | `startup mode` / `sancode startup` | Should this be built at all? |
+| `design mode` / `sancode design` | Improve how design gets created |
+| `sancode prompt` | Read a prompt and coach the person who wrote it |
 | `council mode` / `sancode council` | Convene the council on the current fork |
 | `sancode code` | Force Coding Mode |
 | `sancode visual bar` / `card` / `off` | Change the score visual |

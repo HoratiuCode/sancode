@@ -17,7 +17,14 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://github.com/HoratiuCode/sancode" />
-    <meta property="og:image" content="sancode-avatar.png" />
+    <meta property="og:image" content="https://raw.githubusercontent.com/HoratiuCode/sancode/main/sancode-avatar.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SanCode — AI Coding Standard" />
+    <meta
+      name="twitter:description"
+      content="Write less. Ship more. A practical standard for AI coding agents that need to stop overbuilding."
+    />
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/HoratiuCode/sancode/main/sancode-avatar.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,10 +40,10 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="icon" type="image/svg+xml" href="favicon-s.svg" />
     <link rel="shortcut icon" href="favicon-s.svg" />
-    <link rel="apple-touch-icon" href="favicon-s.svg" />
+    <link rel="apple-touch-icon" href="sancode-avatar.png" />
   </head>
   <body id="top">
-    <canvas id="noise-overlay"></canvas>
+    <canvas id="noise-overlay" aria-hidden="true" role="presentation"></canvas>
 
     <div class="ambient-glow glow-1"></div>
     <div class="ambient-glow glow-2"></div>
@@ -351,6 +358,28 @@ End with SanScore.</code></pre>
               At a real fork, six seats argue, vote, and return one decision with a kill-switch. Convenes itself before new packages, rewrites, or infrastructure.
             </p>
           </div>
+          <div class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="9" y1="21" x2="9" y2="9" /></svg>
+              </div>
+              <h3>Design Mode</h3>
+            </div>
+            <p>
+              Challenges decoration-first thinking. Reuses the existing visual language, stays accessible by default, and ships the smallest change that actually serves the user.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+              </div>
+              <h3>Prompt Mode</h3>
+            </div>
+            <p>
+              Paste a prompt. SanCode reads it like a senior reading a junior&rsquo;s ticket, hands back a shorter one, and does not start the work.
+            </p>
+          </div>
         </div>
 
         <div class="brain-blocks">
@@ -358,7 +387,7 @@ End with SanScore.</code></pre>
             <div class="code-header"><span>every task</span></div>
             <pre><code>0 Setup   <span class="code-comment"># first run: asks your rules and way of coding</span>
 1 Recall  <span class="code-comment"># read brain.md, check what happened to past code</span>
-2 Route   <span class="code-comment"># coding, startup, or council</span>
+2 Route   <span class="code-comment"># coding, startup, prompt, or council</span>
 3 Act     <span class="code-comment"># smallest working change</span>
 4 Score   <span class="code-comment"># measured from git diff, not guessed</span>
 5 Learn   <span class="code-comment"># keep only what changes the next decision</span></code></pre>
@@ -383,7 +412,7 @@ format a date &rarr; lib/format.ts:formatDate
           <div class="code-block">
             <div class="code-header"><span>recap &middot; visual: card</span></div>
             <pre><code>+--------------------------------------------------+
-| SanCode recap                    v2.4 - measured |
+| SanCode recap                    v2.6 - measured |
 +--------------------------------------------------+
 | Score     [#################...]  89/100  (-_-)  |
 | Mode      coding                                 |
@@ -395,13 +424,14 @@ format a date &rarr; lib/format.ts:formatDate
 | Infra     [##########]  none                     |
 | Trend     72 &gt; 81 &gt; 85 &gt; 89  up                  |
 | Brain     reuse +1                               |
-+--------------------------------------------------+</code></pre>
++--------------------------------------------------+
+Say "sancode stats" for the full history · "sancode status" for the home screen</code></pre>
           </div>
 
           <div class="code-block">
             <div class="code-header"><span>sancode status</span></div>
             <pre><code>+--------------------------------------------------+
-| SanCode status                    v2.4 - my-saas |
+| SanCode status                    v2.6 - my-saas |
 +--------------------------------------------------+
 | Score     [##################..]  91/100  (^_^)  |
 | Trend     -==#=##=##  last 10  up                |
@@ -416,14 +446,57 @@ format a date &rarr; lib/format.ts:formatDate
           </div>
 
           <div class="code-block">
+            <div class="code-header"><span>sancode stats</span></div>
+            <pre><code>+--------------------------------------------------+
+| SanCode stats                    v2.6 - my-saas |
++--------------------------------------------------+
+| Tasks    23 · avg 84 · best 96 · worst 58        |
+| By mode  coding 14 · work 5 · design 2 · council 1|
+| Totals   pkg +3 · files +12 · lines +420/-190    |
+| Reuse    map: 8 entries                          |
+| Lessons  11 (user 7 · outcome 4)                 |
+| Decisions 6 (open 2 · kept 3 · reversed 1)       |
++--------------------------------------------------+
+YYYY-MM-DD | task, 5 words        | 91 | coding | normal | +1f +34l
+YYYY-MM-DD | another task         | 88 | work   | easy   | +0f +12l
+<span class="code-comment">Say: "sancode status" for the home screen</span></code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header"><span>sancode usage</span></div>
+            <pre><code>+--------------------------------------------------+
+| SanCode usage                    v2.6 - my-saas |
++--------------------------------------------------+
+| Modes                                          |
+|   sancode code     force Coding Mode           |
+|   sancode startup  should this be built?       |
+|   sancode design   improve how design is made  |
+|   sancode prompt   coach the prompt first      |
+|   sancode council  convene the council          |
+| Screen                                         |
+|   sancode status   home screen                 |
+|   sancode stats    full stats                  |
+|   sancode usage    this list                   |
+| Settings                                       |
+|   sancode setup    rerun setup                 |
+|   sancode models   suggest|auto|off            |
+|   sancode visual   card|bar|off                |
+| Lessons                                        |
+|   forget N        delete lesson N              |
+|   confirm N       promote outcome to user      |
++--------------------------------------------------+
+<span class="code-comment">Say: "sancode status" for the home screen</span></code></pre>
+          </div>
+
+          <div class="code-block">
             <div class="code-header">
               <span>install the skill</span>
               <button class="copy-btn" onclick="copyText(this)" data-text="curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh | sh">Copy</button>
             </div>
             <pre><code>curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh | sh
 <span class="code-comment">SanCode installer
-[x] claude       v2.4.0   ~/.claude/skills/sancode
-[x] hermes       v2.4.0   ~/.hermes/skills/sancode
+[x] claude       v2.6.0   ~/.claude/skills/sancode
+[x] hermes       v2.6.0   ~/.hermes/skills/sancode
 [ ] openclaw     not found</span>
 
 <span class="code-comment"># Claude chat + Cowork: build the upload file</span>
@@ -615,7 +688,7 @@ curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh
         </div>
 
         <div class="features-more">
-          <button class="more-toggle" onclick="toggleSpecs()" id="specs-toggle">
+          <button class="more-toggle" onclick="toggleSpecs()" id="specs-toggle" aria-expanded="false" aria-controls="specs-wrapper">
             <span class="toggle-label">More details</span>
             <svg
               class="more-chevron"
@@ -668,6 +741,22 @@ curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh
                 At a real fork (new dependency, rewrite, build vs buy, ship vs
                 polish), six seats argue, vote, and return one decision with a
                 kill-switch and a first move. Call it with "council mode".
+              </p>
+            </div>
+
+            <div class="spec-row">
+              <h3 class="spec-label">Design Mode</h3>
+              <p class="spec-value">
+                For UI, layout, and visual tasks: challenge decoration-first thinking, reuse the existing visual language, stay accessible by default, and ship the smallest change that serves the user.
+              </p>
+            </div>
+
+            <div class="spec-row">
+              <h3 class="spec-label">Prompt Mode</h3>
+              <p class="spec-value">
+                Paste a prompt and ask for feedback. SanCode reads it as a senior
+                engineer, names what an agent will overbuild, and returns a
+                shorter prompt. Say &ldquo;do it&rdquo; to run the rewrite.
               </p>
             </div>
 

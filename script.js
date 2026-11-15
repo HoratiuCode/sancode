@@ -89,6 +89,7 @@ function toggleSpecs() {
   const btn = document.getElementById("specs-toggle");
   const label = btn.querySelector(".toggle-label");
   const isOpen = wrapper.classList.contains("open");
+  btn.setAttribute("aria-expanded", isOpen ? "false" : "true");
 
   if (isOpen) {
     wrapper.style.maxHeight = wrapper.scrollHeight + "px";
@@ -508,14 +509,16 @@ function initNoiseOverlay() {
     mat.uniforms.uDpr.value = dpr;
   }
 
-  resize();
-  window.addEventListener("resize", resize);
-
-  function loop() {
-    requestAnimationFrame(loop);
+  function render() {
     renderer.render(scene, camera);
   }
-  loop();
+
+  resize();
+  render();
+  window.addEventListener("resize", () => {
+    resize();
+    render();
+  });
 }
 
 // --- Initialize ---

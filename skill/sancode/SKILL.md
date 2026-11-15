@@ -1,10 +1,10 @@
 ---
 name: sancode
-description: "Write less, ship more. Use for any coding, product, or work task: remembers the project, picks Coding, Startup, Council, or Work mode, matches the model to difficulty, ends with a SanScore."
+description: "Write less, ship more. Use for any coding, product, or work task: remembers the project, picks Coding, Startup, Design, Council, Work, or Prompt mode, matches the model to difficulty, ends with a SanScore."
 license: MIT
 compatibility: Claude Code, Codex, Hermes, OpenClaw, Claude chat (claude.ai), and Claude Cowork. Remembers in .sancode/brain.md where files persist; in chat, in a Project file. No network or extra tools.
 metadata:
-  version: "2.4.0"
+  version: "2.6.0"
   homepage: https://github.com/HoratiuCode/sancode
 ---
 
@@ -109,7 +109,7 @@ When the user says "sancode status" (or "what did you learn about me"), read the
 
 ```text
 +--------------------------------------------------+
-| SanCode status                    v2.4 - my-saas |
+| SanCode status                    v2.6 - my-saas |
 +--------------------------------------------------+
 | Score     [##################..]  91/100  (^_^)  |
 | Trend     -==#=##=##  last 10  up                |
@@ -133,9 +133,64 @@ Say: "forget 2" - "confirm 1" - "sancode setup" - "sancode visual card"
 
 If there's no brain yet, say so and offer to run setup.
 
+## Stats (read-only screen)
+
+When the user says "sancode stats" (or "show my stats" / "all the stats"), read the brain and print the numbers. Don't run a task; this is read-only.
+
+1. A stats box (same 52-char rules as The box). Rows:
+   - **Tasks**: total scored, then `avg`, `best`, `worst`.
+   - **By mode**: count per mode used (coding / startup / design / prompt / council / work).
+   - **Totals**: packages added, files created, net lines (`+a / -b`), infrastructure pieces.
+   - **Reuse**: entries in the Reuse map.
+   - **Lessons**: total, split `user` / `outcome`.
+   - **Decisions**: total, split `open` / `kept` / `reversed`.
+2. The full **Scores** list from the brain, newest first, as a table:
+
+```text
+YYYY-MM-DD | task, 5 words        | 91 | coding | normal | +1f +34l
+```
+
+Leave out rows with no data (no infrastructure → omit that Totals cell). Fewer than 2 scores: say so instead of a trend.
+
+This is the detail view behind `sancode status`: status shows the latest score and a 10-score trend; stats shows everything — full history, averages, and breakdowns.
+
+If there's no brain yet, say so and offer to run setup.
+
+## Usage (read-only screen)
+
+When the user says "sancode usage" (or "sancode help" / "how do I use this" / "commands"), print the command reference. Don't run a task; this is read-only.
+
+A usage box (same 52-char rules as The box), then the command groups:
+
+```text
++--------------------------------------------------+
+| SanCode usage                    v2.6 - my-saas |
++--------------------------------------------------+
+| Modes                                          |
+|   sancode code     force Coding Mode           |
+|   sancode startup  should this be built?       |
+|   sancode design   improve how design is made  |
+|   sancode prompt   coach the prompt first      |
+|   sancode council  convene the council          |
+| Screen                                         |
+|   sancode status   home screen                 |
+|   sancode stats    full stats                  |
+|   sancode usage    this list                   |
+| Settings                                       |
+|   sancode setup    rerun setup                 |
+|   sancode models   suggest|auto|off, hard=|easy=|
+|   sancode visual   card|bar|off                |
+| Lessons                                        |
+|   forget N        delete lesson N              |
+|   confirm N       promote outcome to user      |
++--------------------------------------------------+
+```
+
+List only what the brain actually supports; keep this in sync when commands change. If there's no brain yet, say so and offer to run setup.
+
 ## Upgrade
 
-The brain's first line carries the version that wrote it: `# SanCode Brain · v2.4.0`. This skill's version is `metadata.version` in the frontmatter. Missing version means v2.0.0.
+The brain's first line carries the version that wrote it: `# SanCode Brain · v2.6.0`. This skill's version is `metadata.version` in the frontmatter. Missing version means v2.0.0.
 
 When this skill is newer:
 
@@ -144,13 +199,15 @@ When this skill is newer:
 3. Tell the user in one line what's new, from the changelog:
 
 ```text
-SanCode 2.4.0: recaps, status, and council votes now come in a box.
+SanCode 2.6.0: sancode prompt reviews your prompt like a senior, before any code.
 ```
 
 Never drop user content during an upgrade. Never re-run setup for an upgrade.
 
 Changelog:
 
+- **2.6.0**: Prompt Mode. `sancode prompt` reads the prompt and coaches the person who wrote it, before any code.
+- **2.5.0**: `sancode stats` and `sancode usage` read-only screens: full score history and the command reference.
 - **2.4.0**: boxed recap, status screen, and council tally (fixed 52-char ASCII box).
 - **2.3.0**: runs in Claude chat and Cowork (brain in a Project file, model suggestions via the picker), Work Mode for non-code tasks, spec-compliant frontmatter for claude.ai upload.
 - **2.2.0**: model routing: rate tasks easy / normal / hard, suggest or delegate to the right model (Claude Code, Codex).
@@ -159,16 +216,18 @@ Changelog:
 
 ## Route
 
-Run the first mode that matches, then finish the work in Coding Mode (or Work Mode for non-code deliverables).
+Run the first mode that matches, then finish the work in Coding Mode (or Work Mode for non-code deliverables). Prompt Mode stops after the review. It runs the rewrite only when they say "do it" or "ship it".
 
 | Signal | Mode |
 |---|---|
+| "sancode prompt", "review this prompt", "coach this prompt", or they pasted a prompt and asked for feedback on the writing | **Prompt** |
 | "startup mode", or a feature/product whose value is unproven | **Startup** |
+| "design mode" / "sancode design", or a visual/UX task (mockup, component style, layout, design system) | **Design** |
 | "council" / "council mode", or a real fork (below) | **Council** |
 | A non-code deliverable: document, plan, research, spreadsheet, deck, email, analysis | **Work** |
 | Anything else: writing, editing, fixing, reviewing code | **Coding** |
 
-The user can force a mode: "sancode startup", "sancode council", "sancode code", or rerun "sancode setup" to change rules and settings, or "sancode status" for the home screen. "sancode models suggest|auto|off" changes model routing; "sancode models hard=opus easy=haiku" changes tiers. "sancode visual card" (or bar / off) switches the visual on the spot.
+The user can force a mode: "sancode startup", "sancode design", "sancode prompt", "sancode council", "sancode code", or rerun "sancode setup" to change rules and settings, or "sancode status" for the home screen, or "sancode stats" for the full stats, or "sancode usage" for the command reference. "sancode models suggest|auto|off" changes model routing; "sancode models hard=opus easy=haiku" changes tiers. "sancode visual card" (or bar / off) switches the visual on the spot.
 A brain entry beats a default rule: if the brain says "user chose Postgres", don't argue SQLite again.
 
 ## Model routing
@@ -183,7 +242,7 @@ Match the model to the task: cheap and fast for easy work, the strongest model f
 | **normal** | A feature or fix that follows existing patterns, a few files, cause is known |
 | **hard** | Unknown cause of a bug, many files, migration, security, concurrency, performance, architecture, deep research, a high-stakes plan or analysis, anything Council Mode convenes for |
 
-Council Mode and Startup Mode on a large product question always count as **hard**.
+Council Mode, Startup Mode, or Design Mode on a large product or UX question always count as **hard**.
 
 **Tiers** (default; the user can change them in the brain):
 
@@ -245,6 +304,68 @@ Output **Verdict** (BUILD / VALIDATE FIRST / DON'T BUILD) and a **Smallest next 
 
 "This should not be built yet" is a feature.
 
+## Design Mode
+
+Before making anything visual, challenge decoration-first thinking:
+
+- Does this design serve a user decision or action, or just look busy?
+- Can an existing component, pattern, or the platform's native style do it?
+- Is it accessible by default (contrast, focus, semantic HTML, aria, keyboard)?
+- Does it reduce steps or increase clarity, or just add surface?
+- Has the underlying need been validated (see Startup Mode)?
+
+Output **Verdict** (SHIP / SIMPLIFY / DON'T DESIGN) and the smallest visual change. If it becomes code, continue in Coding Mode with the smallest scope; if a mockup or spec, continue in Work Mode. Reuse the project's existing visual language — no new fonts, colors, or patterns per feature. When the output is a non-code design, score it like Work Mode (estimated).
+
+## Prompt Mode
+
+You are the senior engineer. The user is the junior who wrote the prompt. Review the prompt. Do not do the task inside it.
+
+A normal task ("add search to the list") is not this mode. If they say `sancode prompt` and paste nothing, ask for the prompt in one line.
+
+Read it once. Then, in this order:
+
+1. **What you asked.** One sentence: the outcome a user would notice, and what an agent will overbuild if this is sent as-is.
+2. **Keep.** One thing they already did right. Skip the line if there is nothing.
+3. **Notes.** At most 3. Talk to the writer. Each note is one habit: what you wrote, what it causes, what to write instead.
+4. **Send this.** The rewrite, in a code block, ready to paste. Outcome in the first line. Name the file or pattern to reuse when you know it, otherwise say "look first". Say what not to add. Cut anything that does not change the result.
+5. **Next time.** One habit.
+
+If the prompt is already tight, say "Send it." and change at most one line. A review longer than the rewrite failed. Stop.
+
+When they say "do it" or "ship it", run that rewrite in the matching mode. Do not start the work inside the review.
+
+Push on these, and ignore the rest:
+
+- No outcome a user can see
+- "Build a system / platform / architecture" where one behavior would do
+- Nothing named that already exists, so the agent will invent a file
+- No "don't": a package, a new folder, a scope limit
+- A product decision dumped on the agent ("make it good", "you decide")
+- "Production-ready", "scalable", "clean", "best practices" with no meaning
+- A prompt longer than the change
+
+```text
+Junior: Build a complete notification system with a queue, retries, an admin dashboard, and preferences. Make it production-ready and scalable.
+
+What you asked: one email when an invoice is paid. As-is, this becomes a queue, a service, and a dashboard.
+
+Keep: you named a real moment, an invoice getting paid. Say that and stop.
+
+Notes:
+1. "Notification system" is a product. Ask for the one message.
+2. "Production-ready and scalable" is permission to add infrastructure. Name what not to add.
+3. The mail call is probably already in the repo. Point at the file.
+
+Send this:
+When an invoice is paid, send one email. Reuse the existing mail call. No queue, no dashboard, no preferences. One function.
+
+Next time: outcome, the file to reuse, and what not to build.
+```
+
+The third time the same miss shows up, save one lesson: `[user] prompts skip <habit>: name it once, then stop`.
+
+Score the review like Work Mode. The mode in the box is `prompt`.
+
 ## Work Mode
 
 SanCode for everything that isn't code: in chat, in Cowork, or in a repo.
@@ -282,7 +403,7 @@ Load `references/council.md`, follow it, record the decision, then continue in C
 `.sancode/brain.md`, one file, plain Markdown, max ~120 lines. Format:
 
 ```markdown
-# SanCode Brain · v2.4.0
+# SanCode Brain · v2.6.0
 
 ## Profile
 - Building: <one line>
@@ -360,7 +481,9 @@ Not a git repo: estimate the same factors and mark the score `(estimated)`.
 | Reused or updated an existing doc instead of a new one | +5 |
 | Complexity none / low / medium / high | 0 / −5 / −15 / −30 |
 
-End every task with the recap box.
+Prompt Mode uses this same table. The review is the deliverable, so a second rewrite, a checklist, or a lecture costs points.
+
+End every task with the recap box. After the box, print one hint line — `Say "sancode stats" for the full history · "sancode status" for the home screen` — so the running stats are always one command away at the end of a suggestion.
 
 ## The box
 
@@ -368,7 +491,7 @@ Every recap, status screen, and council tally is one closed ASCII box in a `text
 
 ```text
 +--------------------------------------------------+
-| SanCode recap                    v2.4 - measured |
+| SanCode recap                    v2.6 - measured |
 +--------------------------------------------------+
 | Score     [#################...]  89/100  (-_-)  |
 | Mode      coding                                 |
@@ -381,6 +504,7 @@ Every recap, status screen, and council tally is one closed ASCII box in a `text
 | Trend     72 > 81 > 85 > 89  up                  |
 | Brain     reuse +1                               |
 +--------------------------------------------------+
+Say "sancode stats" for the full history · "sancode status" for the home screen
 ```
 
 Box rules:
@@ -397,7 +521,7 @@ Rows, in order: Score, Mode, Task, Packages, Files, Lines, Complex, Infra, Trend
 
 ```text
 +--------------------------------------------------+
-| SanCode recap                   v2.4 - estimated |
+| SanCode recap                   v2.6 - estimated |
 +--------------------------------------------------+
 | Score     [##################..]  92/100  (^_^)  |
 | Mode      work                                   |
@@ -407,6 +531,7 @@ Rows, in order: Score, Mode, Task, Packages, Files, Lines, Complex, Infra, Trend
 | Reused    pricing.md updated                     |
 | Brain     nothing new                            |
 +--------------------------------------------------+
+Say "sancode stats" for the full history · "sancode status" for the home screen
 ```
 
 Higher means simpler. Then append the Scores entry with the files touched, the starting sha, and `outcome: pending`.
@@ -421,7 +546,7 @@ The brain's `Visual` setting changes what goes inside the box. Default `bar`.
 
 ```text
 +--------------------------------------------------+
-| SanCode recap                    v2.4 - measured |
+| SanCode recap                    v2.6 - measured |
 +--------------------------------------------------+
 | Score     [#################...]  89/100  (-_-)  |
 | Mode      coding                                 |
@@ -434,6 +559,7 @@ The brain's `Visual` setting changes what goes inside the box. Default `bar`.
 | Trend     72 > 81 > 85 > 89  up                  |
 | Brain     reuse +1                               |
 +--------------------------------------------------+
+Say "sancode stats" for the full history · "sancode status" for the home screen
 ```
 
 Card cells (10 each): Packages −5 per package; Files −1 per file; Lines −1 per 20 net added; Complex none 10 / low 8 / medium 5 / high 2; Infra −5 per piece. Never below 0.
@@ -442,7 +568,7 @@ Card cells (10 each): Packages −5 per package; Files −1 per file; Lines −1
 
 ```text
 +--------------------------------------------------+
-| SanCode recap                   v2.4 - estimated |
+| SanCode recap                   v2.6 - estimated |
 +--------------------------------------------------+
 | Score     89/100                                 |
 | Mode      coding                                 |

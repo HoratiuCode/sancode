@@ -12,7 +12,7 @@
       ]
     },
     {
-      "source": "/(.*).(css|js|svg|png)",
+      "source": "/(.*)\\.(css|js|svg|png)$",
       "headers": [
         {
           "key": "Cache-Control",
