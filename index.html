@@ -1,5 +1,805 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fafbf8"><meta name="description" content="The open-source coding standard for AI agents."><title>SanCode · Write less. Ship more.</title><link rel="icon" href="/favicon-s.svg" type="image/svg+xml"><link rel="stylesheet" href="/sancode-light.css"></head><body><header class="site-head shell"><a href="/" class="brand">◩ SanCode</a><nav aria-label="Main"><a href="/guide.html">Guide</a><a href="/dashboard.html">Dashboard <span class="tag">Soon</span></a><a href="https://github.com/HoratiuCode/sancode">GitHub ↗</a></nav></header>
-<main class="shell"><section class="hero"><p class="eyebrow">01 / THE CODING STANDARD FOR AI AGENTS</p><h1>Write less.<br>Ship more.</h1><p class="lede">SanCode helps coding agents reuse what’s there, cut needless abstractions, and ship the smallest change that works.</p><div class="actions" id="start"><a class="button" href="/guide.html#start">Get SanCode →</a><a href="/dashboard.html">Dashboard preview →</a></div></section>
-<section class="tiles" aria-label="Explore SanCode"><article id="principles"><p class="eyebrow">01 / REUSE</p><h2>Start with what exists.</h2><p>Check the repo before adding another file, layer, or dependency.</p><a href="/guide.html#principles">Read the principles →</a></article><article id="examples"><p class="eyebrow">02 / REVIEW</p><h2>Make smaller changes.</h2><p>See how SanCode cuts a task down to the smallest useful change.</p><a href="/guide.html#examples">See examples →</a></article><article id="brain"><p class="eyebrow">03 / REMEMBER</p><h2>Keep the decision.</h2><p>SanCode already supports project-local notes. A separate Brain dashboard is in development.</p><a href="/dashboard.html">What’s coming →</a></article></section></main>
-<footer class="shell footer">SanCode · Open source under the MIT license.</footer></body></html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SanCode — Write Less. Ship More.</title>
+    <meta
+      name="description"
+      content="SanCode is an open-source coding standard for AI agents that reduces code bloat, unnecessary abstractions, and dependency addiction."
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <meta property="og:title" content="SanCode — AI Coding Standard" />
+    <meta
+      property="og:description"
+      content="Write less. Ship more. A practical standard for Claude Code, Codex, Cursor, OpenClaw, Hermes, Claude chat, Cowork, Windsurf, and AI coding agents that need to stop overbuilding."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://github.com/HoratiuCode/sancode" />
+    <meta property="og:image" content="https://raw.githubusercontent.com/HoratiuCode/sancode/main/sancode-avatar.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SanCode — AI Coding Standard" />
+    <meta
+      name="twitter:description"
+      content="Write less. Ship more. A practical standard for AI coding agents that need to stop overbuilding."
+    />
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/HoratiuCode/sancode/main/sancode-avatar.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+      defer
+    ></script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/svg+xml" href="favicon-s.svg" />
+    <link rel="shortcut icon" href="favicon-s.svg" />
+    <link rel="apple-touch-icon" href="sancode-avatar.png" />
+  </head>
+  <body id="top">
+    <canvas id="noise-overlay" aria-hidden="true" role="presentation"></canvas>
+
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <nav class="nav">
+      <div class="nav-inner">
+        <div class="nav-brand-menu">
+          <button
+            class="nav-logo"
+            id="nav-logo-menu"
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            <span class="nav-mark" aria-hidden="true">S</span>
+            <span class="nav-brand">SanCode</span>
+          </button>
+          <div class="nav-logo-dropdown" id="nav-logo-dropdown" hidden>
+            <a href="#top" data-brand-menu-link>Top</a>
+            <a href="#start" data-brand-menu-link>Start</a>
+            <a
+              href="https://github.com/HoratiuCode/sancode"
+              target="_blank"
+              rel="noopener"
+              data-brand-menu-link
+              >GitHub</a
+            >
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="/dashboard.html">Dashboard</a>
+          <a href="#start">Start</a>
+          <a href="#brain">Brain</a>
+          <a href="#examples">Examples</a>
+          <a href="#principles">Principles</a>
+          <a
+            href="https://github.com/HoratiuCode/sancode"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+        </div>
+        <button
+          class="nav-hamburger"
+          id="nav-hamburger"
+          onclick="toggleMobileNav()"
+          aria-label="Toggle menu"
+        >
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+        <div class="nav-mobile" id="nav-mobile">
+          <a href="/dashboard.html">Dashboard</a>
+          <a href="#start" onclick="toggleMobileNav()">Start</a>
+          <a href="#brain" onclick="toggleMobileNav()">Brain</a>
+          <a href="#examples" onclick="toggleMobileNav()">Examples</a>
+          <a href="#principles" onclick="toggleMobileNav()">Principles</a>
+          <a
+            href="https://github.com/HoratiuCode/sancode"
+            target="_blank"
+            rel="noopener"
+            onclick="toggleMobileNav()"
+            >GitHub</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Open Source &bull; MIT License
+        </div>
+
+        <img
+          src="sancode-avatar.png"
+          alt="SanCode avatar"
+          style="
+            width: min(220px, 52vw);
+            height: auto;
+            display: block;
+            margin: 0 auto 24px;
+            filter: drop-shadow(0 24px 60px rgba(255, 255, 255, 0.12));
+          "
+        />
+
+        <!-- prettier-ignore -->
+        <pre class="hero-ascii" aria-hidden="true" style="font-family: monospace; line-height: 1.1">
+███████╗ █████╗ ███╗   ██╗ ██████╗ ██████╗ ██████╗ ███████╗
+██╔════╝██╔══██╗████╗  ██║██╔════╝██╔═══██╗██╔══██╗██╔════╝
+███████╗███████║██╔██╗ ██║██║     ██║   ██║██║  ██║█████╗
+╚════██║██╔══██║██║╚██╗██║██║     ██║   ██║██║  ██║██╔══╝
+███████║██║  ██║██║ ╚████║╚██████╗╚██████╔╝██████╔╝███████╗
+╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝ ╚═════╝ ╚═════╝ ╚══════╝
+</pre>
+
+        <h1 class="hero-title">
+          Write less.<br />
+          <span class="hero-gradient">Ship more.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          SanCode is a coding standard for AI agents designed to reduce
+          AI-generated code bloat, unnecessary abstractions, and dependency
+          addiction. Its core rule is simple:
+          <strong>every line of code must justify its existence.</strong>
+        </p>
+
+        <div class="hero-install">
+          <div class="install-widget">
+            <div class="install-widget-header">
+              <div class="install-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <div class="install-tabs">
+                <button
+                  class="install-tab active"
+                  data-platform="linux"
+                  onclick="switchPlatform('linux')"
+                >
+                  Add to your agent
+                </button>
+              </div>
+            </div>
+            <div class="install-widget-body">
+              <span class="install-prompt" id="install-prompt">$</span>
+              <code id="install-command"
+                >curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh | sh</code
+              >
+              <button
+                class="copy-btn"
+                onclick="copyInstall()"
+                title="Copy to clipboard"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path
+                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                  />
+                </svg>
+                <span class="copy-text">Copy</span>
+              </button>
+            </div>
+          </div>
+          <p class="install-note" id="install-note">
+            Finds Claude Code, Hermes, and OpenClaw and installs the skill
+            into each. No package. No runtime.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-install" id="start">
+      <div class="container">
+        <div class="section-header">
+          <h2>Start in 60 seconds</h2>
+        </div>
+
+        <div class="install-steps">
+          <div class="install-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Install the skill</h4>
+              <div class="code-block">
+                <div class="code-header">
+                  <div class="code-tabs">
+                    <button
+                      class="code-tab active"
+                      data-platform="linux"
+                      onclick="switchStepPlatform('linux')"
+                    >
+                      shell
+                    </button>
+                  </div>
+                  <button
+                    class="copy-btn"
+                    id="step1-copy"
+                    onclick="copyText(this)"
+                    data-text="curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh | sh"
+                  >
+                    Copy
+                  </button>
+                </div>
+                <pre><code id="step1-command">curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh | sh</code></pre>
+              </div>
+              <p class="step-note" id="step1-note">
+                One command installs the skill. Prefer a single rules file? Use
+                step 2.
+              </p>
+            </div>
+          </div>
+
+          <div class="install-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Or use one rules file <span class="step-optional">(no memory)</span></h4>
+              <div class="code-block">
+                <div class="code-header">
+                  <span>files</span>
+                  <button
+                    class="copy-btn"
+                    onclick="copyText(this)"
+                    data-text="CLAUDE.md CODEX.md CURSOR.md OPENCLAW.md HERMES.md"
+                  >
+                    Copy
+                  </button>
+                </div>
+                <pre><code>CLAUDE.md    <span class="code-comment"># Claude Code</span>
+CODEX.md     <span class="code-comment"># Codex</span>
+CURSOR.md    <span class="code-comment"># Cursor</span>
+OPENCLAW.md  <span class="code-comment"># OpenClaw (workspace AGENTS.md)</span>
+HERMES.md    <span class="code-comment"># Hermes Agent</span></code></pre>
+              </div>
+              <p class="step-note">
+                Drop the matching file into your repo so your agent stops
+                defaulting to packages, abstractions, and fake scale.
+              </p>
+            </div>
+          </div>
+
+          <div class="install-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>Make the agent justify the diff</h4>
+              <div class="code-block">
+                <div class="code-header">
+                  <span>prompt</span>
+                  <button
+                    class="copy-btn"
+                    onclick="copyText(this)"
+                    data-text="Apply SanCode. Before writing code, delete, reuse, simplify, or explain why code is required. End with SanScore."
+                  >
+                    Copy
+                  </button>
+                </div>
+                <pre><code>Apply SanCode.
+Before writing code, delete, reuse, simplify,
+or explain why code is required.
+End with SanScore.</code></pre>
+              </div>
+              <p class="step-note">
+                The agent should report packages added, files created, lines
+                written, complexity introduced, and infrastructure added.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="install-windows">
+          <p>
+            SanCode is not software you install. It is pressure you apply to AI
+            agents before they bury your startup in code nobody asked for.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="brain">
+      <div class="container">
+        <div class="section-header">
+          <h2>A brain, not a prompt</h2>
+        </div>
+        <p class="section-desc">
+          Install SanCode as one skill for Claude Code, Hermes, OpenClaw,
+          Claude chat, or Cowork. On first run it asks your rules and how you like to work. Then it
+          remembers your project in one Markdown file, routes every task to the
+          right mode, and gets sharper each time it ships.
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+              </div>
+              <h3>Coding Mode</h3>
+            </div>
+            <p>
+              The default brain. Delete before create, native before package, one file before architecture. Runs on every task.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6" /><path d="M5 12H2" /><path d="M22 12h-3" /><circle cx="12" cy="14" r="6" /></svg>
+              </div>
+              <h3>Startup Mode</h3>
+            </div>
+            <p>
+              Asks whether it should be built at all. Returns BUILD, VALIDATE FIRST, or DON&rsquo;T BUILD, plus a next step under 48 hours.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" /><path d="M15 14.5c3 .2 6 2 6 5.5" /></svg>
+              </div>
+              <h3>Council Mode</h3>
+            </div>
+            <p>
+              At a real fork, six seats argue, vote, and return one decision with a kill-switch. Convenes itself before new packages, rewrites, or infrastructure.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="9" y1="21" x2="9" y2="9" /></svg>
+              </div>
+              <h3>Design Mode</h3>
+            </div>
+            <p>
+              Challenges decoration-first thinking. Reuses the existing visual language, stays accessible by default, and ships the smallest change that actually serves the user.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+              </div>
+              <h3>Prompt Mode</h3>
+            </div>
+            <p>
+              Paste a prompt. SanCode reads it like a senior reading a junior&rsquo;s ticket, hands back a shorter one, and does not start the work.
+            </p>
+          </div>
+        </div>
+
+        <div class="brain-blocks">
+          <div class="code-block">
+            <div class="code-header"><span>every task</span></div>
+            <pre><code>0 Setup   <span class="code-comment"># first run: asks your rules and way of coding</span>
+1 Recall  <span class="code-comment"># read brain.md, check what happened to past code</span>
+2 Route   <span class="code-comment"># coding, startup, prompt, or council</span>
+3 Act     <span class="code-comment"># smallest working change</span>
+4 Score   <span class="code-comment"># measured from git diff, not guessed</span>
+5 Learn   <span class="code-comment"># keep only what changes the next decision</span></code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header"><span>.sancode/brain.md</span></div>
+            <pre><code><span class="code-comment">## Settings</span>
+Strictness: balanced &middot; Council: at real forks
+<span class="code-comment">## Rules</span>
+Always: ask before any new dependency
+<span class="code-comment">## Reuse</span>
+format a date &rarr; lib/format.ts:formatDate
+<span class="code-comment">## Decisions</span>
+2026-10-27 | Native search, no Elasticsearch
+  kill-switch: p95 &gt; 300ms by 2026-12-01
+<span class="code-comment">## Lessons</span>
+[user] Keeps Postgres. Don&rsquo;t argue SQLite.
+[outcome] Rewrote my fetch wrapper: use plain fetch.</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header"><span>recap &middot; visual: card</span></div>
+            <pre><code>+--------------------------------------------------+
+| SanCode recap                    v2.6 - measured |
++--------------------------------------------------+
+| Score     [#################...]  89/100  (-_-)  |
+| Mode      coding                                 |
+| Task      hard - opus (delegated)                |
+| Packages  [##########]  0                        |
+| Files     [#########.]  +1                       |
+| Lines     [#########.]  +34 / -0                 |
+| Complex   [########..]  low                      |
+| Infra     [##########]  none                     |
+| Trend     72 &gt; 81 &gt; 85 &gt; 89  up                  |
+| Brain     reuse +1                               |
++--------------------------------------------------+
+Say "sancode stats" for the full history · "sancode status" for the home screen</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header"><span>sancode status</span></div>
+            <pre><code>+--------------------------------------------------+
+| SanCode status                    v2.6 - my-saas |
++--------------------------------------------------+
+| Score     [##################..]  91/100  (^_^)  |
+| Trend     -==#=##=##  last 10  up                |
+| Due       native search check in 4 days          |
+| Pending   2 outcomes to check                    |
+| Learned   1. [outcome] use plain fetch           |
+|           2. [user] keeps Postgres               |
+| Models    suggest - easy haiku - hard opus       |
+| Rules     4 yours - 12 reuse - 3 decisions       |
++--------------------------------------------------+
+<span class="code-comment">Say: "forget 2" - "confirm 1" - "sancode setup"</span></code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header"><span>sancode stats</span></div>
+            <pre><code>+--------------------------------------------------+
+| SanCode stats                    v2.6 - my-saas |
++--------------------------------------------------+
+| Tasks    23 · avg 84 · best 96 · worst 58        |
+| By mode  coding 14 · work 5 · design 2 · council 1|
+| Totals   pkg +3 · files +12 · lines +420/-190    |
+| Reuse    map: 8 entries                          |
+| Lessons  11 (user 7 · outcome 4)                 |
+| Decisions 6 (open 2 · kept 3 · reversed 1)       |
++--------------------------------------------------+
+YYYY-MM-DD | task, 5 words        | 91 | coding | normal | +1f +34l
+YYYY-MM-DD | another task         | 88 | work   | easy   | +0f +12l
+<span class="code-comment">Say: "sancode status" for the home screen</span></code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header"><span>sancode usage</span></div>
+            <pre><code>+--------------------------------------------------+
+| SanCode usage                    v2.6 - my-saas |
++--------------------------------------------------+
+| Modes                                          |
+|   sancode code     force Coding Mode           |
+|   sancode startup  should this be built?       |
+|   sancode design   improve how design is made  |
+|   sancode prompt   coach the prompt first      |
+|   sancode council  convene the council          |
+| Screen                                         |
+|   sancode status   home screen                 |
+|   sancode stats    full stats                  |
+|   sancode usage    this list                   |
+| Settings                                       |
+|   sancode setup    rerun setup                 |
+|   sancode models   suggest|auto|off            |
+|   sancode visual   card|bar|off                |
+| Lessons                                        |
+|   forget N        delete lesson N              |
+|   confirm N       promote outcome to user      |
++--------------------------------------------------+
+<span class="code-comment">Say: "sancode status" for the home screen</span></code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>install the skill</span>
+              <button class="copy-btn" onclick="copyText(this)" data-text="curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh | sh">Copy</button>
+            </div>
+            <pre><code>curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh | sh
+<span class="code-comment">SanCode installer
+[x] claude       v2.6.0   ~/.claude/skills/sancode
+[x] hermes       v2.6.0   ~/.hermes/skills/sancode
+[ ] openclaw     not found</span>
+
+<span class="code-comment"># Claude chat + Cowork: build the upload file</span>
+curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh | sh -s -- --zip</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-demo" id="examples">
+      <div class="container">
+        <div class="section-header">
+          <h2>See it in action</h2>
+        </div>
+
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <span class="terminal-title">sancode</span>
+          </div>
+          <div class="terminal-body" id="terminal-demo"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="principles">
+      <div class="container">
+        <div class="section-header">
+          <h2>Principles</h2>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 6h18" />
+                  <path d="M8 6V4h8v2" />
+                  <path d="M19 6l-1 14H6L5 6" />
+                </svg>
+              </div>
+              <h3>Delete Before Create</h3>
+            </div>
+            <p>
+              First look for code to remove, reuse, or collapse. New files are
+              a last resort, not a reflex.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 2v20" />
+                  <path d="M5 7h14" />
+                  <path d="M7 17h10" />
+                </svg>
+              </div>
+              <h3>Native Before Package</h3>
+            </div>
+            <p>
+              Use browser APIs, framework defaults, SQL, the filesystem, and
+              the standard library before adding another dependency.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 7h16" />
+                  <path d="M4 12h10" />
+                  <path d="M4 17h6" />
+                </svg>
+              </div>
+              <h3>Simple Before Abstract</h3>
+            </div>
+            <p>
+              One known use case does not need providers, managers, adapters,
+              event buses, factories, or architecture theater.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 4h16v16H4z" />
+                  <path d="M8 8h8" />
+                  <path d="M8 12h8" />
+                  <path d="M8 16h5" />
+                </svg>
+              </div>
+              <h3>Single File Before Architecture</h3>
+            </div>
+            <p>
+              Keep behavior close together until separation makes the current
+              code easier to understand.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              <h3>Working Before Perfect</h3>
+            </div>
+            <p>
+              Ship the path users need now. Polish internals after usage proves
+              the feature deserves more time.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z" />
+                </svg>
+              </div>
+              <h3>Revenue Before Scale</h3>
+            </div>
+            <p>
+              Validate demand, charge money, and talk to users before preparing
+              infrastructure for imaginary traffic.
+            </p>
+          </div>
+        </div>
+
+        <div class="features-more">
+          <button class="more-toggle" onclick="toggleSpecs()" id="specs-toggle" aria-expanded="false" aria-controls="specs-wrapper">
+            <span class="toggle-label">More details</span>
+            <svg
+              class="more-chevron"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="specs-wrapper" id="specs-wrapper">
+          <div class="specs-list">
+            <div class="spec-row">
+              <h3 class="spec-label">Decision Tree</h3>
+              <p class="spec-value">
+                Does this already exist? Can I reuse it? Can I simplify it? Can
+                I remove it? Will users care? Will users pay? Can I launch
+                today?
+              </p>
+            </div>
+
+            <div class="spec-row">
+              <h3 class="spec-label">Startup Mode</h3>
+              <p class="spec-value">
+                Before building, ask whether the idea can be validated without
+                code, sold before development, or tested with a manual workflow
+                this week.
+              </p>
+            </div>
+
+            <div class="spec-row">
+              <h3 class="spec-label">Work Mode</h3>
+              <p class="spec-value">
+                For everything that isn&rsquo;t code, in Claude chat and Cowork:
+                answer first, one page before a deck, reuse the existing doc,
+                no new tools for a one-time job.
+              </p>
+            </div>
+
+            <div class="spec-row">
+              <h3 class="spec-label">Council Mode</h3>
+              <p class="spec-value">
+                At a real fork (new dependency, rewrite, build vs buy, ship vs
+                polish), six seats argue, vote, and return one decision with a
+                kill-switch and a first move. Call it with "council mode".
+              </p>
+            </div>
+
+            <div class="spec-row">
+              <h3 class="spec-label">Design Mode</h3>
+              <p class="spec-value">
+                For UI, layout, and visual tasks: challenge decoration-first thinking, reuse the existing visual language, stay accessible by default, and ship the smallest change that serves the user.
+              </p>
+            </div>
+
+            <div class="spec-row">
+              <h3 class="spec-label">Prompt Mode</h3>
+              <p class="spec-value">
+                Paste a prompt and ask for feedback. SanCode reads it as a senior
+                engineer, names what an agent will overbuild, and returns a
+                shorter prompt. Say &ldquo;do it&rdquo; to run the rewrite.
+              </p>
+            </div>
+
+            <div class="spec-row">
+              <h3 class="spec-label">Model Routing</h3>
+              <p class="spec-value">
+                Every task is rated easy, normal, or hard. SanCode suggests
+                /model haiku for a typo and /model opus for a migration, or in
+                Claude Code hands the hard part to an Opus subagent. Codex gets
+                one-line profile suggestions.
+              </p>
+            </div>
+
+            <div class="spec-row">
+              <h3 class="spec-label">Infrastructure Mode</h3>
+              <p class="spec-value">
+                Before adding Redis, Kubernetes, microservices, queues, workers,
+                or search clusters, prove SQLite, cron, native search, and a
+                single server cannot handle the current product.
+              </p>
+            </div>
+
+            <div class="spec-row">
+              <h3 class="spec-label">SanScore</h3>
+              <p class="spec-value">
+                Every task ends with a score out of 100 based on packages added,
+                files created, lines written, complexity introduced, and
+                infrastructure added. Higher means simpler.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <p class="footer-copy">SanCode &middot; MIT License &middot; 2026</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

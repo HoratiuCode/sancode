@@ -20,5 +20,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/guide",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }
