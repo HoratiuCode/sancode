@@ -313,6 +313,21 @@ strong {
     color: #fff;
 }
 
+/* Silver Dashboard button, in both menus */
+.nav a.nav-cta {
+    justify-content: center;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, #f5f5f5, #b4b4b4);
+    color: #0a0a0a;
+    font-weight: 600;
+    text-align: center;
+    transition: filter 0.2s var(--ease-out-quad), transform 0.2s var(--ease-out-quint);
+}
+.nav a.nav-cta:hover { color: #0a0a0a; filter: brightness(1.1); }
+.nav a.nav-cta:active { transform: scale(0.97); }
+.nav a.nav-cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
 /* --- Hero --- */
 .hero {
     position: relative;
