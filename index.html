@@ -408,14 +408,14 @@ format a date &rarr; lib/format.ts:formatDate
 2026-10-27 | Native search, no Elasticsearch
   kill-switch: p95 &gt; 300ms by 2026-12-01
 <span class="code-comment">## Lessons</span>
-[user] Keeps Postgres. Don&rsquo;t argue SQLite.
-[outcome] Rewrote my fetch wrapper: use plain fetch.</code></pre>
+[user] when: picking a database, do: keep Postgres
+[outcome] when: calling an API, do: plain fetch</code></pre>
           </div>
 
           <div class="code-block">
             <div class="code-header"><span>recap &middot; visual: card</span></div>
             <pre><code>+--------------------------------------------------+
-| SanCode recap                    v2.7 - measured |
+| SanCode recap                    v2.8 - measured |
 +--------------------------------------------------+
 | Score     [#################...]  89/100  (-_-)  |
 | Verified  tests pass                             |
@@ -435,7 +435,7 @@ Say "sancode stats" for the full history · "sancode status" for the home screen
           <div class="code-block">
             <div class="code-header"><span>sancode status</span></div>
             <pre><code>+--------------------------------------------------+
-| SanCode status                    v2.7 - my-saas |
+| SanCode status                    v2.8 - my-saas |
 +--------------------------------------------------+
 | Score     [##################..]  91/100  (^_^)  |
 | Trend     -==#=##=##  last 10  up                |
@@ -452,7 +452,7 @@ Say "sancode stats" for the full history · "sancode status" for the home screen
           <div class="code-block">
             <div class="code-header"><span>sancode stats</span></div>
             <pre><code>+--------------------------------------------------+
-| SanCode stats                     v2.7 - my-saas |
+| SanCode stats                     v2.8 - my-saas |
 +--------------------------------------------------+
 | Tasks    23 - avg 84 - best 96 - worst 58        |
 | By mode  coding 14, work 5, design 2, council 1  |
@@ -469,7 +469,7 @@ YYYY-MM-DD | another task         | 88 | work   | easy   | +0f +12l
           <div class="code-block">
             <div class="code-header"><span>sancode usage</span></div>
             <pre><code>+--------------------------------------------------+
-| SanCode usage                     v2.7 - my-saas |
+| SanCode usage                     v2.8 - my-saas |
 +--------------------------------------------------+
 | Modes                                            |
 |   sancode code     force Coding Mode             |
@@ -499,10 +499,10 @@ YYYY-MM-DD | another task         | 88 | work   | easy   | +0f +12l
             </div>
             <pre><code>curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh | sh
 <span class="code-comment">SanCode installer
-[x] claude       v2.7.0   ~/.claude/skills/sancode
-[x] codex        v2.7.0   ~/.agents/skills/sancode
-[x] cursor       v2.7.0   ~/.cursor/skills/sancode
-[x] hermes       v2.7.0   ~/.hermes/skills/sancode
+[x] claude       v2.8.0   ~/.claude/skills/sancode
+[x] codex        v2.8.0   ~/.agents/skills/sancode
+[x] cursor       v2.8.0   ~/.cursor/skills/sancode
+[x] hermes       v2.8.0   ~/.hermes/skills/sancode
 [ ] openclaw     not found</span>
 
 <span class="code-comment"># Claude chat + Cowork: build the upload file</span>

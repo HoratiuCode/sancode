@@ -22,10 +22,10 @@ curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh
 
 ```text
 SanCode installer
-[x] claude       v2.7.0   ~/.claude/skills/sancode
-[x] codex        v2.7.0   ~/.agents/skills/sancode
-[x] cursor       v2.7.0   ~/.cursor/skills/sancode
-[x] hermes       v2.7.0   ~/.hermes/skills/sancode
+[x] claude       v2.8.0   ~/.claude/skills/sancode
+[x] codex        v2.8.0   ~/.agents/skills/sancode
+[x] cursor       v2.8.0   ~/.cursor/skills/sancode
+[x] hermes       v2.8.0   ~/.hermes/skills/sancode
 [ ] openclaw     not found
 Done. Open any project and ask for code: SanCode runs setup on first use.
 ```
@@ -122,10 +122,10 @@ Next session, SanCode checks git for what you did to the code it wrote:
 - **reverted**: it saves why
 
 ```text
-[outcome] user replaced my fetch wrapper with plain fetch calls: don't wrap fetch
+[outcome] when: calling an API, do: plain fetch, why: user removed my wrapper
 ```
 
-From then on it follows that lesson like a direct instruction. If you overrule it once in chat, it stops arguing.
+From then on it follows that lesson like a direct instruction whenever the task matches its `when`. If you overrule it once in chat, it stops arguing.
 
 ### Home screen
 
@@ -133,7 +133,7 @@ Say `sancode status` to open the brain:
 
 ```text
 +--------------------------------------------------+
-| SanCode status                    v2.7 - my-saas |
+| SanCode status                    v2.8 - my-saas |
 +--------------------------------------------------+
 | Score     [##################..]  91/100  (^_^)  |
 | Trend     -==#=##=##  last 10  up                |
@@ -159,7 +159,7 @@ One Markdown file, `.sancode/brain.md`, about 120 lines at most. Its first line 
 ## Rules        your non-negotiables and always/never rules
 ## Reuse        format a date → lib/format.ts:formatDate
 ## Decisions    2026-10-27 | Native search | kill-switch: p95 > 300ms by 2026-12-01 | open
-## Lessons      [user] keeps Postgres · [outcome] use plain fetch
+## Lessons      [outcome] when: calling an API, do: plain fetch, why: user removed my wrapper
 ## Scores       2026-10-27 | add search | 89 | coding | files: search.ts | outcome: kept
 ```
 
@@ -272,6 +272,19 @@ model_reasoning_effort = "high"
 
 Built into every mode. SQLite before Postgres. One server before microservices. Cron before queues. Files before object storage. In-memory before Redis. No Redis, Kubernetes, queues, or workers until current usage proves the need.
 
+## The Answer
+
+Every coding answer starts with the real problem, not a tour of the diff:
+
+```text
+Problem:  Search is slow because it loads all 200 customers first.
+Fix:      Filter in the SQL query. Changed customers.sql.
+Checked:  Searched "ana", got 3 matches.
+You do:   Nothing.
+```
+
+If the cause isn't known, SanCode says so and names the check that would find it.
+
 ## SanScore
 
 Every task ends with a score out of 100. Higher means it works and stayed simple. In a git repo it is **measured**, not guessed:
@@ -296,7 +309,7 @@ Every task ends with one closed box, 52 characters wide, plain ASCII, so it line
 
 ```text
 +--------------------------------------------------+
-| SanCode recap                    v2.7 - measured |
+| SanCode recap                    v2.8 - measured |
 +--------------------------------------------------+
 | Score     [#################...]  89/100  (-_-)  |
 | Verified  tests pass                             |
@@ -316,7 +329,7 @@ Every task ends with one closed box, 52 characters wide, plain ASCII, so it line
 
 ```text
 +--------------------------------------------------+
-| SanCode recap                    v2.7 - measured |
+| SanCode recap                    v2.8 - measured |
 +--------------------------------------------------+
 | Score     [#################...]  89/100  (-_-)  |
 | Verified  tests pass                             |
