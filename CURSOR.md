@@ -1,5 +1,7 @@
 # SanCode Instructions for Cursor
 
+Setup: save this file as `AGENTS.md` in your project root. Cursor does not load `CURSOR.md` by name. If you already have an `AGENTS.md`, paste this into it.
+
 Use SanCode for this project.
 
 Core rule:

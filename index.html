@@ -37,7 +37,7 @@
       src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
       defer
     ></script>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
     <link rel="icon" type="image/svg+xml" href="favicon-s.svg" />
     <link rel="shortcut icon" href="favicon-s.svg" />
     <link rel="apple-touch-icon" href="sancode-avatar.png" />
@@ -202,7 +202,7 @@
             </div>
           </div>
           <p class="install-note" id="install-note">
-            Finds Claude Code, Hermes, and OpenClaw and installs the skill
+            Finds Claude Code, Codex, Cursor, Hermes, and OpenClaw and installs the skill
             into each. No package. No runtime.
           </p>
         </div>
@@ -265,8 +265,8 @@
                   </button>
                 </div>
                 <pre><code>CLAUDE.md    <span class="code-comment"># Claude Code</span>
-CODEX.md     <span class="code-comment"># Codex</span>
-CURSOR.md    <span class="code-comment"># Cursor</span>
+CODEX.md     <span class="code-comment"># Codex (save as AGENTS.md)</span>
+CURSOR.md    <span class="code-comment"># Cursor (save as AGENTS.md)</span>
 OPENCLAW.md  <span class="code-comment"># OpenClaw (workspace AGENTS.md)</span>
 HERMES.md    <span class="code-comment"># Hermes Agent</span></code></pre>
               </div>
@@ -320,7 +320,7 @@ End with SanScore.</code></pre>
           <h2>A brain, not a prompt</h2>
         </div>
         <p class="section-desc">
-          Install SanCode as one skill for Claude Code, Hermes, OpenClaw,
+          Install SanCode as one skill for Claude Code, Codex, Cursor, Hermes, OpenClaw,
           Claude chat, or Cowork. On first run it asks your rules and how you like to work. Then it
           remembers your project in one Markdown file, routes every task to the
           right mode, and gets sharper each time it ships.
@@ -498,6 +498,8 @@ YYYY-MM-DD | another task         | 88 | work   | easy   | +0f +12l
             <pre><code>curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh | sh
 <span class="code-comment">SanCode installer
 [x] claude       v2.6.0   ~/.claude/skills/sancode
+[x] codex        v2.6.0   ~/.agents/skills/sancode
+[x] cursor       v2.6.0   ~/.cursor/skills/sancode
 [x] hermes       v2.6.0   ~/.hermes/skills/sancode
 [ ] openclaw     not found</span>
 
@@ -800,6 +802,6 @@ curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh
       </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=2"></script>
   </body>
 </html>

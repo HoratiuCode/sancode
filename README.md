@@ -2,7 +2,7 @@
 
 Write less. Ship more.
 
-![SanCode avatar](avatar%20(3).png)
+![SanCode avatar](sancode-avatar.png)
 
 SanCode is a coding standard for AI agents that cuts AI-generated code bloat, unnecessary abstractions, and dependency addiction.
 
@@ -14,7 +14,7 @@ It is not a framework, a library, or another layer in your stack. It is a set of
 
 ## Quick Start
 
-**Option 1: the skill (recommended).** One command. It finds Claude Code, Hermes, and OpenClaw on your machine and installs into each.
+**Option 1: the skill (recommended).** One command. It finds Claude Code, Codex, Cursor, Hermes, and OpenClaw on your machine and installs into each.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh | sh
@@ -23,6 +23,8 @@ curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh
 ```text
 SanCode installer
 [x] claude       v2.6.0   ~/.claude/skills/sancode
+[x] codex        v2.6.0   ~/.agents/skills/sancode
+[x] cursor       v2.6.0   ~/.cursor/skills/sancode
 [x] hermes       v2.6.0   ~/.hermes/skills/sancode
 [ ] openclaw     not found
 Done. Open any project and ask for code: SanCode runs setup on first use.
@@ -34,7 +36,7 @@ Done. Open any project and ask for code: SanCode runs setup on first use.
 | Uninstall | `curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh \| sh -s -- --uninstall` |
 | One agent only | `... \| sh -s -- --only claude` |
 
-Updates never touch your project brains. They upgrade themselves on the next task and tell you what's new. Prefer manual? Copy `skill/sancode` into `~/.claude/skills/`, `~/.hermes/skills/`, or `~/.openclaw/workspace/skills/`.
+Updates never touch your project brains. They upgrade themselves on the next task and tell you what's new. Prefer manual? Copy `skill/sancode` into `~/.claude/skills/`, `~/.agents/skills/` (Codex), `~/.cursor/skills/`, `~/.hermes/skills/`, or `~/.openclaw/workspace/skills/`.
 
 **Claude chat and Cowork.** One upload covers both: they share your skill library.
 
@@ -49,10 +51,12 @@ Upload `sancode.zip` at claude.ai under **Settings → Capabilities → Skills**
 | Agent | File | Where it goes |
 |---|---|---|
 | Claude Code | `CLAUDE.md` | project root |
-| Codex | `CODEX.md` | project root |
-| Cursor | `CURSOR.md` | project root |
+| Codex | `CODEX.md` | project root, saved as `AGENTS.md` |
+| Cursor | `CURSOR.md` | project root, saved as `AGENTS.md` |
 | OpenClaw | `OPENCLAW.md` | paste into `~/.openclaw/workspace/AGENTS.md` |
 | Hermes Agent | `HERMES.md` | project root (Hermes loads it before `AGENTS.md`) |
+
+Already have an `AGENTS.md`? Paste the rules into it. Using both Codex and Cursor? They share that file, so pick one of the two.
 
 Or just prompt:
 
@@ -66,7 +70,7 @@ End with SanScore.
 
 | Surface | Brain lives in | SanScore | Model routing |
 |---|---|---|---|
-| **Claude Code, Codex, Hermes, OpenClaw** | `.sancode/brain.md` in the repo | measured from git | suggest / auto |
+| **Claude Code, Codex, Cursor, Hermes, OpenClaw** | `.sancode/brain.md` in the repo | measured from git | suggest / auto |
 | **Claude Cowork** | `.sancode/brain.md` in the folder you chose | estimated (measured if git) | suggest |
 | **Claude chat** (web, desktop, mobile) | `sancode-brain.md` in your Project files | estimated | suggest via model picker |
 
