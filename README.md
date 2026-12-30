@@ -2,7 +2,7 @@
 
 Write less. Ship more.
 
-![SanCode avatar](sancode-avatar.png)
+<img src="sancode-avatar.png" alt="SanCode avatar" width="360">
 
 SanCode is a coding standard for AI agents that cuts AI-generated code bloat, unnecessary abstractions, and dependency addiction.
 
