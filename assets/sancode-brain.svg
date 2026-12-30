@@ -97,7 +97,7 @@
   <circle cx="620" cy="334" r="5" fill="#c0c0c0"/>
   <circle cx="638" cy="334" r="5" fill="#c0c0c0"/>
   <text class="m" x="600" y="362"><tspan class="dim">+--------------------------------------------------+</tspan></text>
-  <text class="m" x="600" y="379"><tspan class="dim">|</tspan> SanCode recap                    v2.7 - measured <tspan class="dim">|</tspan></text>
+  <text class="m" x="600" y="379"><tspan class="dim">|</tspan> SanCode recap                    v2.8 - measured <tspan class="dim">|</tspan></text>
   <text class="m" x="600" y="396"><tspan class="dim">+--------------------------------------------------+</tspan></text>
   <text class="m" x="600" y="413"><tspan class="dim">|</tspan> Score     [<tspan class="acc">#################</tspan><tspan class="dim">...</tspan>]  89/100  (-_-)  <tspan class="dim">|</tspan></text>
   <text class="m" x="600" y="430"><tspan class="dim">|</tspan> Verified  tests pass                             <tspan class="dim">|</tspan></text>

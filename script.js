@@ -347,7 +347,7 @@ const demoSequence = [
       '<span class="t-text">  <span class="t-green">✓</span> Brain updated: decision kept</span>',
       "",
       '<span class="t-accent">+--------------------------------------------------+</span>',
-      '<span class="t-accent">| SanCode recap                    v2.7 - measured |</span>',
+      '<span class="t-accent">| SanCode recap                    v2.8 - measured |</span>',
       '<span class="t-accent">+--------------------------------------------------+</span>',
       '<span class="t-accent">| Score     [####################] 100/100  (^_^)  |</span>',
       '<span class="t-accent">| Mode      council                                |</span>',

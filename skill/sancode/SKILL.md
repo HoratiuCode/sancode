@@ -4,7 +4,7 @@ description: "Write less, ship more. Use for any coding, product, or work task: 
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Hermes, OpenClaw, Claude chat (claude.ai), and Claude Cowork. Remembers in .sancode/brain.md where files persist; in chat, in a Project file. No network or extra tools.
 metadata:
-  version: "2.7.0"
+  version: "2.8.0"
   homepage: https://github.com/HoratiuCode/sancode
 ---
 
@@ -82,10 +82,10 @@ How setup changes behavior:
 
 Every task runs the same five steps:
 
-1. **Recall**: read `.sancode/brain.md` (project root); if missing, run Setup first. If its version is older than this skill's, run **Upgrade** first. Flag any kill-switch whose date has passed, in one line. Run the **Outcome check** (below). Note the starting point for scoring: `git rev-parse --short HEAD` and `git status --porcelain`.
+1. **Recall**: read `.sancode/brain.md` (project root); if missing, run Setup first. If its version is older than this skill's, run **Upgrade** first. Flag any kill-switch whose date has passed, in one line. Run the **Outcome check** (below). Pick the lessons whose `when` matches this task (at most 3). Note the starting point for scoring: `git rev-parse --short HEAD` and `git status --porcelain`.
 2. **Route**: pick the mode (table below) and rate the task easy / normal / hard (see Model routing).
-3. **Act**: do the work under that mode's rules, constrained by what the brain knows.
-4. **Score**: measure the change (see SanScore) and end with the recap box (see The box).
+3. **Act**: do the work under that mode's rules, constrained by the Rules, Decisions, and lessons that match.
+4. **Score**: measure the change (see SanScore), give the answer (see The answer), and end with the recap box (see The box).
 5. **Learn**: write back only what will change a future decision.
 
 ## Outcome check
@@ -98,10 +98,10 @@ Learn from what happened to your code, not from your own opinion of it. Skip if 
    - **kept**: your code is still there, mostly unchanged.
    - **rewritten**: someone reshaped it (renamed, inlined, swapped the approach). Read the diff and work out what they preferred.
    - **reverted**: your change is gone.
-4. Set `outcome:` on the entry. For rewritten or reverted, add one `[outcome]` lesson naming the preference, e.g. `[outcome] user replaced my fetch wrapper with plain fetch calls: don't wrap fetch`.
+4. Set `outcome:` on the entry. For rewritten or reverted, add one `[outcome]` lesson naming the preference, e.g. `[outcome] when: calling an API, do: plain fetch, why: user removed my wrapper`.
 5. Leave entries younger than 1 day, or with no later commits, as `pending`.
 
-A `[outcome]` lesson counts like a user override: follow it from then on. If two outcome lessons contradict, ask the user once and keep the answer.
+A `[outcome]` lesson counts like a user override: follow it whenever its `when` matches. If two outcome lessons contradict, ask the user once and keep the answer.
 
 ## Status (home screen)
 
@@ -109,7 +109,7 @@ When the user says "sancode status" (or "what did you learn about me"), read the
 
 ```text
 +--------------------------------------------------+
-| SanCode status                    v2.7 - my-saas |
+| SanCode status                    v2.8 - my-saas |
 +--------------------------------------------------+
 | Score     [##################..]  91/100  (^_^)  |
 | Trend     -==#=##=##  last 10  up                |
@@ -128,7 +128,7 @@ Say: "forget 2" - "confirm 1" - "sancode setup" - "sancode visual card"
 - **Trend**: one character per score, last 10, oldest first: `_` below 50, `.` 50–69, `-` 70–79, `=` 80–89, `#` 90+. Then up / flat / down.
 - **Due**: kill-switches past or within 14 days, soonest first. "none" if clear.
 - **Pending**: Scores entries with `outcome: pending`.
-- **Learned**: the 5 newest lessons, numbered.
+- **Learned**: the 5 newest lessons, numbered. Show only the `do` part.
 - **forget N** deletes that lesson. **confirm N** turns an `[outcome]` lesson into a `[user]` one. Write the change and redraw.
 
 If there's no brain yet, say so and offer to run setup.
@@ -164,7 +164,7 @@ A usage box (same 52-char rules as The box), then the command groups:
 
 ```text
 +--------------------------------------------------+
-| SanCode usage                     v2.7 - my-saas |
+| SanCode usage                     v2.8 - my-saas |
 +--------------------------------------------------+
 | Modes                                            |
 |   sancode code     force Coding Mode             |
@@ -190,7 +190,7 @@ List only what the brain actually supports; keep this in sync when commands chan
 
 ## Upgrade
 
-The brain's first line carries the version that wrote it: `# SanCode Brain · v2.7.0`. This skill's version is `metadata.version` in the frontmatter. Missing version means v2.0.0.
+The brain's first line carries the version that wrote it: `# SanCode Brain · v2.8.0`. This skill's version is `metadata.version` in the frontmatter. Missing version means v2.0.0.
 
 When this skill is newer:
 
@@ -199,13 +199,14 @@ When this skill is newer:
 3. Tell the user in one line what's new, from the changelog:
 
 ```text
-SanCode 2.7.0: unverified code can't score above 50, and tests never cost points.
+SanCode 2.8.0: answers start with the real problem, and lessons say when they apply.
 ```
 
 Never drop user content during an upgrade. Never re-run setup for an upgrade.
 
 Changelog:
 
+- **2.8.0**: problem-first answers (Problem, Fix, Checked, You do), and lessons saved as when, do, why.
 - **2.7.0**: `Verified` row. Unverified code is capped at 50, and test files never lower the score.
 - **2.6.0**: Prompt Mode. `sancode prompt` reads the prompt and coaches the person who wrote it, before any code.
 - **2.5.0**: `sancode stats` and `sancode usage` read-only screens: full score history and the command reference.
@@ -269,7 +270,7 @@ In chat and Cowork you can't switch models or start subagents, so **auto acts li
 
 If you don't know which model you're running, report only the rating.
 
-**Learn:** if the user ignores the same suggestion 3 times, add `[user] don't suggest model switches for <kind of task>`. If they say a task was easier or harder than rated, record it as a lesson and rate that kind of task that way from then on.
+**Learn:** if the user ignores the same suggestion 3 times, add `[user] when: <kind of task>, do: no model suggestions, why: ignored 3 times`. If they say a task was easier or harder than rated, record it as a lesson and rate that kind of task that way from then on.
 
 ## Coding Mode (default)
 
@@ -363,7 +364,7 @@ When an invoice is paid, send one email. Reuse the existing mail call. No queue,
 Next time: outcome, the file to reuse, and what not to build.
 ```
 
-The third time the same miss shows up, save one lesson: `[user] prompts skip <habit>: name it once, then stop`.
+The third time the same miss shows up, save one lesson: `[user] when: reviewing a prompt, do: name <habit> once, why: keeps coming up`.
 
 Score the review like Work Mode. The mode in the box is `prompt`.
 
@@ -404,7 +405,7 @@ Load `references/council.md`, follow it, record the decision, then continue in C
 `.sancode/brain.md`, one file, plain Markdown, max ~120 lines. Format:
 
 ```markdown
-# SanCode Brain · v2.7.0
+# SanCode Brain · v2.8.0
 
 ## Profile
 - Building: <one line>
@@ -433,8 +434,8 @@ Load `references/council.md`, follow it, record the decision, then continue in C
 - YYYY-MM-DD | <decision> | kill-switch: <signal> by YYYY-MM-DD | status: open/kept/reversed
 
 ## Lessons
-- [user] <preference or override, and why> (YYYY-MM-DD)
-- [outcome] <what the user changed in my code, and the rule it implies> (YYYY-MM-DD)
+- [user] when: <task or file it applies to>, do: <what to do>, why: <their reason> (YYYY-MM-DD)
+- [outcome] when: <task or file>, do: <what they preferred>, why: <what they changed in my code> (YYYY-MM-DD)
 
 ## Scores
 - YYYY-MM-DD | <task, 5 words> | <score> | <mode> | <easy/normal/hard> | files: <a, b> | at: <short sha> | outcome: pending/kept/rewritten/reverted
@@ -446,6 +447,7 @@ Learning rules:
 - **Don't write** task logs, code, secrets, or anything readable from the repo in seconds.
 - **Grow the Reuse map.** When a task creates or finds a helper worth reusing, add one line. When an entry's path no longer exists, delete it. Max 25 entries.
 - **Overrides are lessons.** When the user rejects a SanCode call ("no, use the package"), record it once and follow it from then on.
+- **Aim each lesson.** `when` names a kind of task or a file, never "always"; something that always applies belongs in Rules. An older lesson without `when` still counts: judge its fit from its text, and rewrite it in this format the next time you use it.
 - **Prune.** Over the limit? Never touch Settings or Rules. Merge duplicates, drop closed decisions older than 90 days, keep the last 10 scores (never drop a `pending` one).
 - **Trend.** If the last 3 scores are below 70, say so and name the pattern dragging them down.
 - Say what you learned in the recap's `Brain` row.
@@ -497,13 +499,31 @@ Prompt Mode uses this same table. The review is the deliverable, so a second rew
 
 End every task with the recap box. After the box, print one hint line — `Say "sancode stats" for the full history · "sancode status" for the home screen` — so the running stats are always one command away at the end of a suggestion.
 
+## The answer
+
+Coding answers use these four lines, in this order, before the recap box:
+
+```text
+Problem:  Search is slow because it loads all 200 customers first.
+Fix:      Filter in the SQL query. Changed customers.sql.
+Checked:  Searched "ana", got 3 matches.
+You do:   Nothing.
+```
+
+- **Problem**: the real cause, in the user's terms, not a repeat of the request. For a new feature, the need it meets. If the cause is unknown, say so and name the one check that would find it. Never present a guess as the cause.
+- **Fix**: what changed and where. Only what solves this problem.
+- **Checked**: what you ran and what you saw. It must match the `Verified` row.
+- **You do**: the one thing the user must do or decide. Leave it out if there is nothing.
+
+One or two sentences per line. Leave out empty lines. Add detail below only if the user needs it to act or decide. A question gets a direct answer first, not this format. Startup, Design, Prompt, Council, and Work Mode keep their own output.
+
 ## The box
 
 Every recap, status screen, and council tally is one closed ASCII box in a `text` code block. Plain ASCII only, so it lines up in every terminal and chat.
 
 ```text
 +--------------------------------------------------+
-| SanCode recap                    v2.7 - measured |
+| SanCode recap                    v2.8 - measured |
 +--------------------------------------------------+
 | Score     [#################...]  89/100  (-_-)  |
 | Verified  tests pass                             |
@@ -534,7 +554,7 @@ Rows, in order: Score, Verified, Mode, Task, Packages, Files, Lines, Complex, In
 
 ```text
 +--------------------------------------------------+
-| SanCode recap                   v2.7 - estimated |
+| SanCode recap                   v2.8 - estimated |
 +--------------------------------------------------+
 | Score     [##################..]  92/100  (^_^)  |
 | Mode      work                                   |
@@ -559,7 +579,7 @@ The brain's `Visual` setting changes what goes inside the box. Default `bar`.
 
 ```text
 +--------------------------------------------------+
-| SanCode recap                    v2.7 - measured |
+| SanCode recap                    v2.8 - measured |
 +--------------------------------------------------+
 | Score     [#################...]  89/100  (-_-)  |
 | Verified  tests pass                             |
@@ -582,7 +602,7 @@ Card cells (10 each): Packages −5 per package; Files −1 per file; Lines −1
 
 ```text
 +--------------------------------------------------+
-| SanCode recap                   v2.7 - estimated |
+| SanCode recap                   v2.8 - estimated |
 +--------------------------------------------------+
 | Score     89/100                                 |
 | Verified  tests pass                             |
