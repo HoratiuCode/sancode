@@ -143,6 +143,7 @@ Then continue the task using the decision. If every seat agrees, the question wa
 | SanCode recap                          estimated |
 +--------------------------------------------------+
 | Score     [#################...]  89/100  (-_-)  |
+| Verified  tests pass                             |
 | Packages  0                                      |
 | Files     +1                                     |
 | Lines     +34 / -0                               |
@@ -153,5 +154,7 @@ Then continue the task using the decision. If every seat agrees, the question wa
 
 Draw it as one closed ASCII box, exactly 52 characters per line: pad every row with spaces so the right `|` lines up, cut long values with `...`, ASCII only. Score bar: 20 cells, one `#` per 5 points. Face: `(^_^)` 90+, `(-_-)` 70-89, `(o_o)` 50-69, `(x_x)` below 50.
 
-Simple solutions score higher.
+Verified: name the check that ran and passed (`tests pass`, `ran it`, `page loads`), or write `no`. A build or lint alone does not prove behavior. If nothing was checked, or a check failed, the score cannot go above 50. Use `n/a` only for text, comment, or formatting changes. Test files never lower the score.
+
+Simple solutions that work score higher.
 

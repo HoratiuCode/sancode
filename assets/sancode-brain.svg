@@ -97,17 +97,18 @@
   <circle cx="620" cy="334" r="5" fill="#c0c0c0"/>
   <circle cx="638" cy="334" r="5" fill="#c0c0c0"/>
   <text class="m" x="600" y="362"><tspan class="dim">+--------------------------------------------------+</tspan></text>
-  <text class="m" x="600" y="379"><tspan class="dim">|</tspan> SanCode recap                    v2.6 - measured <tspan class="dim">|</tspan></text>
+  <text class="m" x="600" y="379"><tspan class="dim">|</tspan> SanCode recap                    v2.7 - measured <tspan class="dim">|</tspan></text>
   <text class="m" x="600" y="396"><tspan class="dim">+--------------------------------------------------+</tspan></text>
   <text class="m" x="600" y="413"><tspan class="dim">|</tspan> Score     [<tspan class="acc">#################</tspan><tspan class="dim">...</tspan>]  89/100  (-_-)  <tspan class="dim">|</tspan></text>
-  <text class="m" x="600" y="430"><tspan class="dim">|</tspan> Mode      coding                                 <tspan class="dim">|</tspan></text>
-  <text class="m" x="600" y="447"><tspan class="dim">|</tspan> Task      hard - opus (delegated)                <tspan class="dim">|</tspan></text>
-  <text class="m" x="600" y="464"><tspan class="dim">|</tspan> Packages  [<tspan class="ok">##########</tspan><tspan class="dim"></tspan>]  0                        <tspan class="dim">|</tspan></text>
-  <text class="m" x="600" y="481"><tspan class="dim">|</tspan> Files     [<tspan class="ok">#########</tspan><tspan class="dim">.</tspan>]  +1                       <tspan class="dim">|</tspan></text>
-  <text class="m" x="600" y="498"><tspan class="dim">|</tspan> Lines     [<tspan class="ok">#########</tspan><tspan class="dim">.</tspan>]  +34 / -0                 <tspan class="dim">|</tspan></text>
-  <text class="m" x="600" y="515"><tspan class="dim">|</tspan> Complex   [<tspan class="ok">########</tspan><tspan class="dim">..</tspan>]  low                      <tspan class="dim">|</tspan></text>
-  <text class="m" x="600" y="532"><tspan class="dim">|</tspan> Infra     [<tspan class="ok">##########</tspan><tspan class="dim"></tspan>]  none                     <tspan class="dim">|</tspan></text>
-  <text class="m" x="600" y="549"><tspan class="dim">|</tspan> Trend     72 &gt; 81 &gt; 85 &gt; 89  up                  <tspan class="dim">|</tspan></text>
-  <text class="m" x="600" y="566"><tspan class="dim">|</tspan> Brain     reuse +1                               <tspan class="dim">|</tspan></text>
-  <text class="m" x="600" y="583"><tspan class="dim">+--------------------------------------------------+</tspan></text>
+  <text class="m" x="600" y="430"><tspan class="dim">|</tspan> Verified  tests pass                             <tspan class="dim">|</tspan></text>
+  <text class="m" x="600" y="447"><tspan class="dim">|</tspan> Mode      coding                                 <tspan class="dim">|</tspan></text>
+  <text class="m" x="600" y="464"><tspan class="dim">|</tspan> Task      hard - opus (delegated)                <tspan class="dim">|</tspan></text>
+  <text class="m" x="600" y="481"><tspan class="dim">|</tspan> Packages  [<tspan class="ok">##########</tspan><tspan class="dim"></tspan>]  0                        <tspan class="dim">|</tspan></text>
+  <text class="m" x="600" y="498"><tspan class="dim">|</tspan> Files     [<tspan class="ok">#########</tspan><tspan class="dim">.</tspan>]  +1                       <tspan class="dim">|</tspan></text>
+  <text class="m" x="600" y="515"><tspan class="dim">|</tspan> Lines     [<tspan class="ok">#########</tspan><tspan class="dim">.</tspan>]  +34 / -0                 <tspan class="dim">|</tspan></text>
+  <text class="m" x="600" y="532"><tspan class="dim">|</tspan> Complex   [<tspan class="ok">########</tspan><tspan class="dim">..</tspan>]  low                      <tspan class="dim">|</tspan></text>
+  <text class="m" x="600" y="549"><tspan class="dim">|</tspan> Infra     [<tspan class="ok">##########</tspan><tspan class="dim"></tspan>]  none                     <tspan class="dim">|</tspan></text>
+  <text class="m" x="600" y="566"><tspan class="dim">|</tspan> Trend     72 &gt; 81 &gt; 85 &gt; 89  up                  <tspan class="dim">|</tspan></text>
+  <text class="m" x="600" y="583"><tspan class="dim">|</tspan> Brain     reuse +1                               <tspan class="dim">|</tspan></text>
+  <text class="m" x="600" y="600"><tspan class="dim">+--------------------------------------------------+</tspan></text>
 </svg>

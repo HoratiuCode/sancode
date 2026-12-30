@@ -299,7 +299,8 @@ End with SanScore.</code></pre>
               </div>
               <p class="step-note">
                 The agent should report packages added, files created, lines
-                written, complexity introduced, and infrastructure added.
+                written, complexity introduced, infrastructure added, and how it was
+                verified.
               </p>
             </div>
           </div>
@@ -414,9 +415,10 @@ format a date &rarr; lib/format.ts:formatDate
           <div class="code-block">
             <div class="code-header"><span>recap &middot; visual: card</span></div>
             <pre><code>+--------------------------------------------------+
-| SanCode recap                    v2.6 - measured |
+| SanCode recap                    v2.7 - measured |
 +--------------------------------------------------+
 | Score     [#################...]  89/100  (-_-)  |
+| Verified  tests pass                             |
 | Mode      coding                                 |
 | Task      hard - opus (delegated)                |
 | Packages  [##########]  0                        |
@@ -433,7 +435,7 @@ Say "sancode stats" for the full history · "sancode status" for the home screen
           <div class="code-block">
             <div class="code-header"><span>sancode status</span></div>
             <pre><code>+--------------------------------------------------+
-| SanCode status                    v2.6 - my-saas |
+| SanCode status                    v2.7 - my-saas |
 +--------------------------------------------------+
 | Score     [##################..]  91/100  (^_^)  |
 | Trend     -==#=##=##  last 10  up                |
@@ -450,14 +452,14 @@ Say "sancode stats" for the full history · "sancode status" for the home screen
           <div class="code-block">
             <div class="code-header"><span>sancode stats</span></div>
             <pre><code>+--------------------------------------------------+
-| SanCode stats                    v2.6 - my-saas |
+| SanCode stats                     v2.7 - my-saas |
 +--------------------------------------------------+
-| Tasks    23 · avg 84 · best 96 · worst 58        |
-| By mode  coding 14 · work 5 · design 2 · council 1|
-| Totals   pkg +3 · files +12 · lines +420/-190    |
+| Tasks    23 - avg 84 - best 96 - worst 58        |
+| By mode  coding 14, work 5, design 2, council 1  |
+| Totals   pkg +3 - files +12 - lines +420/-190    |
 | Reuse    map: 8 entries                          |
-| Lessons  11 (user 7 · outcome 4)                 |
-| Decisions 6 (open 2 · kept 3 · reversed 1)       |
+| Lessons  11 (user 7 - outcome 4)                 |
+| Decisions 6 (open 2 - kept 3 - reversed 1)       |
 +--------------------------------------------------+
 YYYY-MM-DD | task, 5 words        | 91 | coding | normal | +1f +34l
 YYYY-MM-DD | another task         | 88 | work   | easy   | +0f +12l
@@ -467,25 +469,25 @@ YYYY-MM-DD | another task         | 88 | work   | easy   | +0f +12l
           <div class="code-block">
             <div class="code-header"><span>sancode usage</span></div>
             <pre><code>+--------------------------------------------------+
-| SanCode usage                    v2.6 - my-saas |
+| SanCode usage                     v2.7 - my-saas |
 +--------------------------------------------------+
-| Modes                                          |
-|   sancode code     force Coding Mode           |
-|   sancode startup  should this be built?       |
-|   sancode design   improve how design is made  |
-|   sancode prompt   coach the prompt first      |
-|   sancode council  convene the council          |
-| Screen                                         |
-|   sancode status   home screen                 |
-|   sancode stats    full stats                  |
-|   sancode usage    this list                   |
-| Settings                                       |
-|   sancode setup    rerun setup                 |
-|   sancode models   suggest|auto|off            |
-|   sancode visual   card|bar|off                |
-| Lessons                                        |
-|   forget N        delete lesson N              |
-|   confirm N       promote outcome to user      |
+| Modes                                            |
+|   sancode code     force Coding Mode             |
+|   sancode startup  should this be built?         |
+|   sancode design   improve how design is made    |
+|   sancode prompt   coach the prompt first        |
+|   sancode council  convene the council           |
+| Screen                                           |
+|   sancode status   home screen                   |
+|   sancode stats    full stats                    |
+|   sancode usage    this list                     |
+| Settings                                         |
+|   sancode setup    rerun setup                   |
+|   sancode models   suggest|auto|off              |
+|   sancode visual   card|bar|off                  |
+| Lessons                                          |
+|   forget N        delete lesson N                |
+|   confirm N       promote outcome to user        |
 +--------------------------------------------------+
 <span class="code-comment">Say: "sancode status" for the home screen</span></code></pre>
           </div>
@@ -497,10 +499,10 @@ YYYY-MM-DD | another task         | 88 | work   | easy   | +0f +12l
             </div>
             <pre><code>curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh | sh
 <span class="code-comment">SanCode installer
-[x] claude       v2.6.0   ~/.claude/skills/sancode
-[x] codex        v2.6.0   ~/.agents/skills/sancode
-[x] cursor       v2.6.0   ~/.cursor/skills/sancode
-[x] hermes       v2.6.0   ~/.hermes/skills/sancode
+[x] claude       v2.7.0   ~/.claude/skills/sancode
+[x] codex        v2.7.0   ~/.agents/skills/sancode
+[x] cursor       v2.7.0   ~/.cursor/skills/sancode
+[x] hermes       v2.7.0   ~/.hermes/skills/sancode
 [ ] openclaw     not found</span>
 
 <span class="code-comment"># Claude chat + Cowork: build the upload file</span>
@@ -788,7 +790,8 @@ curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh
               <p class="spec-value">
                 Every task ends with a score out of 100 based on packages added,
                 files created, lines written, complexity introduced, and
-                infrastructure added. Higher means simpler.
+                infrastructure added. Code nobody checked can&rsquo;t score above 50.
+                Tests never cost points.
               </p>
             </div>
           </div>

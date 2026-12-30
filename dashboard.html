@@ -1,5 +1,174 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fafbf8"><meta name="description" content="A preview of the upcoming SanCode Brain dashboard."><title>Dashboard · Coming soon | SanCode</title><link rel="icon" href="/favicon-s.svg" type="image/svg+xml"><link rel="stylesheet" href="/sancode-light.css?v=2"></head><body><header class="site-head shell"><a href="/" class="brand">◩ SanCode</a><nav aria-label="Main"><a href="/#start">Guide</a><a href="/dashboard.html" aria-current="page">Dashboard <span class="tag">Soon</span></a><a href="https://github.com/HoratiuCode/sancode">GitHub ↗</a></nav></header>
-<main class="shell"><section class="hero"><p class="eyebrow">02 / SANCODE BRAIN</p><h1>Coming soon.</h1><p class="lede">A workspace to rethink selected tasks and keep the decisions worth carrying into your next project.</p><div class="actions"><a class="button" href="/">Back to SanCode →</a><a href="/#brain">Read about local project notes →</a></div></section>
-<section class="tiles" aria-label="Planned features"><article><p class="eyebrow">01 / TASK REVIEW</p><h2>Rethink before you build.</h2><p>Send a task for a second pass and review the recommendation before saving it.</p></article><article><p class="eyebrow">02 / PROJECT MEMORY</p><h2>Keep projects separate.</h2><p>Save decisions and export only the context you choose to carry elsewhere.</p></article><article><p class="eyebrow">03 / MODEL ACCESS</p><h2>Bring your own API key.</h2><p>Model access will be configured on the backend, not on this public page.</p></article></section></main>
-<footer class="shell footer">SanCode · Open source under the MIT license.</footer></body></html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard · Coming soon | SanCode</title>
+    <meta name="description" content="A preview of the upcoming SanCode Brain dashboard." />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css?v=2" />
+    <link rel="icon" type="image/svg+xml" href="/favicon-s.svg" />
+  </head>
+  <body>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <nav class="nav">
+      <div class="nav-inner">
+        <div class="nav-brand-menu">
+          <button
+            class="nav-logo"
+            id="nav-logo-menu"
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            <span class="nav-mark" aria-hidden="true">S</span>
+            <span class="nav-brand">SanCode</span>
+          </button>
+          <div class="nav-logo-dropdown" id="nav-logo-dropdown" hidden>
+            <a href="/" data-brand-menu-link>Top</a>
+            <a href="/#start" data-brand-menu-link>Start</a>
+            <a
+              href="https://github.com/HoratiuCode/sancode"
+              target="_blank"
+              rel="noopener"
+              data-brand-menu-link
+              >GitHub</a
+            >
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="/dashboard.html" aria-current="page">Dashboard</a>
+          <a href="/#start">Start</a>
+          <a href="/#brain">Brain</a>
+          <a href="/#examples">Examples</a>
+          <a href="/#principles">Principles</a>
+          <a
+            href="https://github.com/HoratiuCode/sancode"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+        </div>
+        <button
+          class="nav-hamburger"
+          id="nav-hamburger"
+          onclick="toggleMobileNav()"
+          aria-label="Toggle menu"
+        >
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+        <div class="nav-mobile" id="nav-mobile">
+          <a href="/dashboard.html" aria-current="page">Dashboard</a>
+          <a href="/#start" onclick="toggleMobileNav()">Start</a>
+          <a href="/#brain" onclick="toggleMobileNav()">Brain</a>
+          <a href="/#examples" onclick="toggleMobileNav()">Examples</a>
+          <a href="/#principles" onclick="toggleMobileNav()">Principles</a>
+          <a
+            href="https://github.com/HoratiuCode/sancode"
+            target="_blank"
+            rel="noopener"
+            onclick="toggleMobileNav()"
+            >GitHub</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          SanCode Brain dashboard
+        </div>
+
+        <h1 class="hero-title"><span class="hero-gradient">Coming soon.</span></h1>
+
+        <p class="hero-subtitle">
+          A workspace to rethink selected tasks and keep the decisions worth
+          carrying into your next project.
+        </p>
+
+        <div class="hero-install">
+          <div class="install-widget">
+            <div class="install-widget-header">
+              <div class="install-dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <span class="terminal-title">Available today</span>
+            </div>
+            <div class="install-widget-body">
+              <span class="install-prompt">❯</span>
+              <code>sancode status</code>
+              <button class="copy-btn" onclick="copyText(this)" data-text="sancode status">Copy</button>
+            </div>
+          </div>
+          <p class="install-note">
+            Until then, say this to your agent to see your score, trend, and lessons.
+          </p>
+        </div>
+
+        <div class="hero-links">
+          <a class="btn btn-primary" href="/">Back to SanCode</a>
+          <a class="btn btn-primary" href="/#brain">How the brain works</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>What&rsquo;s planned</h2>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7" /><polyline points="3 3 3 8 8 8" /></svg>
+              </div>
+              <h3>Rethink before you build</h3>
+            </div>
+            <p>Send a task for a second pass and review the recommendation before saving it.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+              </div>
+              <h3>Keep projects separate</h3>
+            </div>
+            <p>Save decisions and export only the context you choose to carry elsewhere.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4" /><path d="M11 12l9-9" /><path d="M16 7l3 3" /></svg>
+              </div>
+              <h3>Bring your own API key</h3>
+            </div>
+            <p>Model access will be configured on the backend, not on this public page.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <p class="footer-copy">SanCode &middot; MIT License &middot; 2026</p>
+      </div>
+    </footer>
+
+    <script src="/script.js?v=2"></script>
+  </body>
+</html>

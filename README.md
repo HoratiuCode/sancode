@@ -22,10 +22,10 @@ curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh
 
 ```text
 SanCode installer
-[x] claude       v2.6.0   ~/.claude/skills/sancode
-[x] codex        v2.6.0   ~/.agents/skills/sancode
-[x] cursor       v2.6.0   ~/.cursor/skills/sancode
-[x] hermes       v2.6.0   ~/.hermes/skills/sancode
+[x] claude       v2.7.0   ~/.claude/skills/sancode
+[x] codex        v2.7.0   ~/.agents/skills/sancode
+[x] cursor       v2.7.0   ~/.cursor/skills/sancode
+[x] hermes       v2.7.0   ~/.hermes/skills/sancode
 [ ] openclaw     not found
 Done. Open any project and ask for code: SanCode runs setup on first use.
 ```
@@ -133,7 +133,7 @@ Say `sancode status` to open the brain:
 
 ```text
 +--------------------------------------------------+
-| SanCode status                    v2.6 - my-saas |
+| SanCode status                    v2.7 - my-saas |
 +--------------------------------------------------+
 | Score     [##################..]  91/100  (^_^)  |
 | Trend     -==#=##=##  last 10  up                |
@@ -274,7 +274,7 @@ Built into every mode. SQLite before Postgres. One server before microservices. 
 
 ## SanScore
 
-Every task ends with a score out of 100. Higher means simpler. In a git repo it is **measured**, not guessed:
+Every task ends with a score out of 100. Higher means it works and stayed simple. In a git repo it is **measured**, not guessed:
 
 | Added | Points |
 |---|---|
@@ -284,6 +284,9 @@ Every task ends with a score out of 100. Higher means simpler. In a git repo it 
 | Every 20 lines deleted | +1 (max +10) |
 | Complexity low / medium / high | −5 / −15 / −30 |
 | Each piece of infrastructure | −15 |
+| Not verified, or a check failed | capped at 50 |
+
+**Verified** names the check that ran and passed: tests, running the code, or loading the page. A build or lint alone doesn't count when behavior changed. Text-only changes are `n/a` and aren't capped. Test files never cost points, and deleting tests never earns any.
 
 ### The recap box
 
@@ -293,9 +296,10 @@ Every task ends with one closed box, 52 characters wide, plain ASCII, so it line
 
 ```text
 +--------------------------------------------------+
-| SanCode recap                    v2.6 - measured |
+| SanCode recap                    v2.7 - measured |
 +--------------------------------------------------+
 | Score     [#################...]  89/100  (-_-)  |
+| Verified  tests pass                             |
 | Mode      coding                                 |
 | Task      normal - opus (current)                |
 | Packages  0                                      |
@@ -312,9 +316,10 @@ Every task ends with one closed box, 52 characters wide, plain ASCII, so it line
 
 ```text
 +--------------------------------------------------+
-| SanCode recap                    v2.6 - measured |
+| SanCode recap                    v2.7 - measured |
 +--------------------------------------------------+
 | Score     [#################...]  89/100  (-_-)  |
+| Verified  tests pass                             |
 | Mode      coding                                 |
 | Task      hard - opus (delegated)                |
 | Packages  [##########]  0                        |
