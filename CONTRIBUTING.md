@@ -58,6 +58,7 @@ Avoid academic language, enterprise process, and soft advice.
 End your pull request description with:
 
 ```text
+Verified: <what you checked, or no>
 SanScore: X/100
 ```
 

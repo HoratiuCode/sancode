@@ -4,7 +4,7 @@ description: "Write less, ship more. Use for any coding, product, or work task: 
 license: MIT
 compatibility: Claude Code, Codex, Cursor, Hermes, OpenClaw, Claude chat (claude.ai), and Claude Cowork. Remembers in .sancode/brain.md where files persist; in chat, in a Project file. No network or extra tools.
 metadata:
-  version: "2.6.0"
+  version: "2.7.0"
   homepage: https://github.com/HoratiuCode/sancode
 ---
 
@@ -109,7 +109,7 @@ When the user says "sancode status" (or "what did you learn about me"), read the
 
 ```text
 +--------------------------------------------------+
-| SanCode status                    v2.6 - my-saas |
+| SanCode status                    v2.7 - my-saas |
 +--------------------------------------------------+
 | Score     [##################..]  91/100  (^_^)  |
 | Trend     -==#=##=##  last 10  up                |
@@ -164,7 +164,7 @@ A usage box (same 52-char rules as The box), then the command groups:
 
 ```text
 +--------------------------------------------------+
-| SanCode usage                     v2.6 - my-saas |
+| SanCode usage                     v2.7 - my-saas |
 +--------------------------------------------------+
 | Modes                                            |
 |   sancode code     force Coding Mode             |
@@ -190,7 +190,7 @@ List only what the brain actually supports; keep this in sync when commands chan
 
 ## Upgrade
 
-The brain's first line carries the version that wrote it: `# SanCode Brain · v2.6.0`. This skill's version is `metadata.version` in the frontmatter. Missing version means v2.0.0.
+The brain's first line carries the version that wrote it: `# SanCode Brain · v2.7.0`. This skill's version is `metadata.version` in the frontmatter. Missing version means v2.0.0.
 
 When this skill is newer:
 
@@ -199,13 +199,14 @@ When this skill is newer:
 3. Tell the user in one line what's new, from the changelog:
 
 ```text
-SanCode 2.6.0: sancode prompt reviews your prompt like a senior, before any code.
+SanCode 2.7.0: unverified code can't score above 50, and tests never cost points.
 ```
 
 Never drop user content during an upgrade. Never re-run setup for an upgrade.
 
 Changelog:
 
+- **2.7.0**: `Verified` row. Unverified code is capped at 50, and test files never lower the score.
 - **2.6.0**: Prompt Mode. `sancode prompt` reads the prompt and coaches the person who wrote it, before any code.
 - **2.5.0**: `sancode stats` and `sancode usage` read-only screens: full score history and the command reference.
 - **2.4.0**: boxed recap, status screen, and council tally (fixed 52-char ASCII box).
@@ -403,7 +404,7 @@ Load `references/council.md`, follow it, record the decision, then continue in C
 `.sancode/brain.md`, one file, plain Markdown, max ~120 lines. Format:
 
 ```markdown
-# SanCode Brain · v2.6.0
+# SanCode Brain · v2.7.0
 
 ## Profile
 - Building: <one line>
@@ -457,6 +458,16 @@ Measure, don't guess. In a git repo, compare against the starting point noted at
 - **Files created**: new paths in `git status --porcelain` that weren't there at the start.
 - **Packages added**: new entries in dependency manifests (`package.json`, `requirements.txt`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `Gemfile`, `composer.json`).
 - **Complexity** and **infrastructure** are the only judged parts.
+- **Tests are free**: leave test files out of Files and Lines. Adding tests costs nothing; deleting them earns nothing.
+
+**Verify before you score.** Run the cheapest check that proves the changed behavior, then fill the `Verified` row:
+
+- **What ran and passed**: `tests pass`, `ran it`, `page loads`, or `user confirmed`. A build, type check, or lint alone doesn't count when behavior changed.
+- **`no`**: nothing was checked. Say in one line what the user should check.
+- **`failed`**: a check failed because of this change and isn't fixed. Say so.
+- **`n/a`**: only text, comments, or formatting changed.
+
+Never write a check that didn't run in this task.
 
 Score, starting at 100, clamped to 0–100:
 
@@ -468,10 +479,11 @@ Score, starting at 100, clamped to 0–100:
 | Each 20 net lines deleted | +1 (max +10) |
 | Complexity none / low / medium / high | 0 / −5 / −15 / −30 |
 | Each piece of infrastructure added | −15 |
+| Verified is `no` or `failed` | final score capped at 50 |
 
 Not a git repo: estimate the same factors and mark the score `(estimated)`.
 
-**Work Mode** scores the output instead, always `estimated`:
+**Work Mode** scores the output instead, always `estimated`, with no `Verified` row or cap:
 
 | Factor | Points |
 |---|---|
@@ -491,9 +503,10 @@ Every recap, status screen, and council tally is one closed ASCII box in a `text
 
 ```text
 +--------------------------------------------------+
-| SanCode recap                    v2.6 - measured |
+| SanCode recap                    v2.7 - measured |
 +--------------------------------------------------+
 | Score     [#################...]  89/100  (-_-)  |
+| Verified  tests pass                             |
 | Mode      coding                                 |
 | Task      normal - opus (current)                |
 | Packages  0                                      |
@@ -517,11 +530,11 @@ Box rules:
 - ASCII only inside the box: use `-` as a separator, not `·`, and no emoji.
 - Leave out rows that don't apply (Task when Models is off, Trend with fewer than 2 scores).
 
-Rows, in order: Score, Mode, Task, Packages, Files, Lines, Complex, Infra, Trend, Brain. In Work Mode, replace Packages / Files / Lines / Complex / Infra with `Output` (deliverables and approx words), `Tools` (new tools or `none`), and `Reused` (what was updated instead of created):
+Rows, in order: Score, Verified, Mode, Task, Packages, Files, Lines, Complex, Infra, Trend, Brain. In Work Mode, drop Verified and replace Packages / Files / Lines / Complex / Infra with `Output` (deliverables and approx words), `Tools` (new tools or `none`), and `Reused` (what was updated instead of created):
 
 ```text
 +--------------------------------------------------+
-| SanCode recap                   v2.6 - estimated |
+| SanCode recap                   v2.7 - estimated |
 +--------------------------------------------------+
 | Score     [##################..]  92/100  (^_^)  |
 | Mode      work                                   |
@@ -534,7 +547,7 @@ Rows, in order: Score, Mode, Task, Packages, Files, Lines, Complex, Infra, Trend
 Say "sancode stats" for the full history · "sancode status" for the home screen
 ```
 
-Higher means simpler. Then append the Scores entry with the files touched, the starting sha, and `outcome: pending`.
+Higher means it works and stayed simple. Then append the Scores entry with the files touched, the starting sha, and `outcome: pending`.
 
 ## Visual
 
@@ -546,9 +559,10 @@ The brain's `Visual` setting changes what goes inside the box. Default `bar`.
 
 ```text
 +--------------------------------------------------+
-| SanCode recap                    v2.6 - measured |
+| SanCode recap                    v2.7 - measured |
 +--------------------------------------------------+
 | Score     [#################...]  89/100  (-_-)  |
+| Verified  tests pass                             |
 | Mode      coding                                 |
 | Task      hard - opus (delegated)                |
 | Packages  [##########]  0                        |
@@ -568,9 +582,10 @@ Card cells (10 each): Packages −5 per package; Files −1 per file; Lines −1
 
 ```text
 +--------------------------------------------------+
-| SanCode recap                   v2.6 - estimated |
+| SanCode recap                   v2.7 - estimated |
 +--------------------------------------------------+
 | Score     89/100                                 |
+| Verified  tests pass                             |
 | Mode      coding                                 |
 | Packages  0                                      |
 | Files     +1                                     |
