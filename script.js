@@ -7,7 +7,7 @@ const PLATFORMS = {
   linux: {
     command: "curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh | sh",
     prompt: "$",
-    note: "Finds Claude Code, Hermes, and OpenClaw and installs the skill into each. Add -s -- --update to update. No package. No runtime.",
+    note: "Finds Claude Code, Codex, Cursor, Hermes, and OpenClaw and installs the skill into each. Add -s -- --update to update. No package. No runtime.",
     stepNote:
       "One command installs the skill. Prefer a single rules file? Use step 2.",
   },

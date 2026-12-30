@@ -14,7 +14,9 @@ while [ $# -gt 0 ]; do
     --update) MODE="update" ;;
     --uninstall) MODE="uninstall" ;;
     --zip) MODE="zip" ;;
-    --only) ONLY="$2"; shift ;;
+    --only)
+      case "${2:-}" in ""|-*) echo "--only needs an agent name, e.g. --only claude" >&2; exit 1 ;; esac
+      ONLY="$2"; shift ;;
     -h|--help) sed -n '2,4p' "$0" 2>/dev/null || true; exit 0 ;;
     *) echo "Unknown option: $1" >&2; exit 1 ;;
   esac
@@ -23,6 +25,8 @@ done
 
 # agent | home folder that proves it's installed | skill target
 AGENTS="claude|$HOME/.claude|$HOME/.claude/skills/sancode
+codex|$HOME/.codex|$HOME/.agents/skills/sancode
+cursor|$HOME/.cursor|$HOME/.cursor/skills/sancode
 hermes|$HOME/.hermes|$HOME/.hermes/skills/sancode
 openclaw|$HOME/.openclaw|$HOME/.openclaw/workspace/skills/sancode"
 

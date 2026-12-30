@@ -2,7 +2,7 @@
 name: sancode
 description: "Write less, ship more. Use for any coding, product, or work task: remembers the project, picks Coding, Startup, Design, Council, Work, or Prompt mode, matches the model to difficulty, ends with a SanScore."
 license: MIT
-compatibility: Claude Code, Codex, Hermes, OpenClaw, Claude chat (claude.ai), and Claude Cowork. Remembers in .sancode/brain.md where files persist; in chat, in a Project file. No network or extra tools.
+compatibility: Claude Code, Codex, Cursor, Hermes, OpenClaw, Claude chat (claude.ai), and Claude Cowork. Remembers in .sancode/brain.md where files persist; in chat, in a Project file. No network or extra tools.
 metadata:
   version: "2.6.0"
   homepage: https://github.com/HoratiuCode/sancode
@@ -20,7 +20,7 @@ Check once per session and adapt. Everything else in this skill stays the same.
 
 | Surface | How to tell | Brain lives in | Score | Models |
 |---|---|---|---|---|
-| **Code**: Claude Code, Codex, Hermes, OpenClaw | Shell + project folder | `.sancode/brain.md` in the repo | measured from git | suggest / auto |
+| **Code**: Claude Code, Codex, Cursor, Hermes, OpenClaw | Shell + project folder | `.sancode/brain.md` in the repo | measured from git | suggest / auto |
 | **Cowork**: Claude desktop | Works in a folder the user chose, often no git | `.sancode/brain.md` in that folder | estimated (measured if git exists) | suggest |
 | **Chat**: claude.ai web, desktop, mobile | No lasting files | A Project file `sancode-brain.md`, or a brain the user pasted | estimated | suggest |
 
@@ -164,25 +164,25 @@ A usage box (same 52-char rules as The box), then the command groups:
 
 ```text
 +--------------------------------------------------+
-| SanCode usage                    v2.6 - my-saas |
+| SanCode usage                     v2.6 - my-saas |
 +--------------------------------------------------+
-| Modes                                          |
-|   sancode code     force Coding Mode           |
-|   sancode startup  should this be built?       |
-|   sancode design   improve how design is made  |
-|   sancode prompt   coach the prompt first      |
-|   sancode council  convene the council          |
-| Screen                                         |
-|   sancode status   home screen                 |
-|   sancode stats    full stats                  |
-|   sancode usage    this list                   |
-| Settings                                       |
-|   sancode setup    rerun setup                 |
-|   sancode models   suggest|auto|off, hard=|easy=|
-|   sancode visual   card|bar|off                |
-| Lessons                                        |
-|   forget N        delete lesson N              |
-|   confirm N       promote outcome to user      |
+| Modes                                            |
+|   sancode code     force Coding Mode             |
+|   sancode startup  should this be built?         |
+|   sancode design   improve how design is made    |
+|   sancode prompt   coach the prompt first        |
+|   sancode council  convene the council           |
+| Screen                                           |
+|   sancode status   home screen                   |
+|   sancode stats    full stats                    |
+|   sancode usage    this list                     |
+| Settings                                         |
+|   sancode setup    rerun setup                   |
+|   sancode models   suggest|auto|off, hard= easy= |
+|   sancode visual   card|bar|off                  |
+| Lessons                                          |
+|   forget N        delete lesson N                |
+|   confirm N       promote outcome to user        |
 +--------------------------------------------------+
 ```
 
@@ -591,8 +591,8 @@ The folder must be named `sancode`.
 curl -fsSL https://raw.githubusercontent.com/HoratiuCode/sancode/main/install.sh | sh
 ```
 
-The installer finds Claude Code, Hermes, and OpenClaw and installs into each.
+The installer finds Claude Code, Codex, Cursor, Hermes, and OpenClaw and installs into each.
 
-**Claude chat and Cowork** share one skill library. Build the upload file with `... | sh -s -- --zip` (writes `sancode.zip`), then upload it in claude.ai under Settings → Capabilities → Skills. Needs a paid plan with code execution on. In Cowork it appears automatically. Add `-s -- --update` to update or `-s -- --uninstall` to remove. Manual install: copy `skill/sancode` into `~/.claude/skills/`, `~/.hermes/skills/`, or `~/.openclaw/workspace/skills/`.
+**Claude chat and Cowork** share one skill library. Build the upload file with `... | sh -s -- --zip` (writes `sancode.zip`), then upload it in claude.ai under Settings → Capabilities → Skills. Needs a paid plan with code execution on. In Cowork it appears automatically. Add `-s -- --update` to update or `-s -- --uninstall` to remove. Manual install: copy `skill/sancode` into `~/.claude/skills/`, `~/.agents/skills/` (Codex), `~/.cursor/skills/`, `~/.hermes/skills/`, or `~/.openclaw/workspace/skills/`.
 
 Commit `.sancode/brain.md` to share the brain with your team, or add `.sancode/` to `.gitignore` to keep it personal.

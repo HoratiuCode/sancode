@@ -1,5 +1,7 @@
 # SanCode Instructions for Codex
 
+Setup: save this file as `AGENTS.md` in your project root. Codex does not load `CODEX.md` by name. If you already have an `AGENTS.md`, paste this into it.
+
 You are operating under SanCode.
 
 Core philosophy:
